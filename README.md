@@ -6,8 +6,8 @@ A personal portfolio site for a Computer Science Graduate (VIT Vellore, Class of
 
 - **About** — background, current focus, core strengths
 - **Skills** — language, database, cloud, and tooling stack, organized by layer
-- **Projects** — Digital Watermarking System, Smart Queue Alert, and Quiz-Me, with the problem each one solved
-- **Certifications** — Oracle OCI Generative AI Professional, Google Cybersecurity Professional Certificate, TATA Cybersecurity Analyst Job Simulation, and a Full Stack Web Development internship
+- **Projects** — ResearchAgent, SeatSync, Limitless, GateLabs, AetherCast, AuraHabit, Quiz-Me, Smart Queue Alert, and Digital Watermarking System
+- **Certifications** — Oracle OCI 2025 Generative AI Professional, Anthropic Claude credentials (4), Google Cybersecurity Professional Certificate, Outskill Generative AI Mastermind, TATA Forage Cybersecurity Analyst, and Pantech Prolabs Full Stack Internship
 - **Education** — academic path from Class 10 through current B.Tech
 - **Contact** — email, LinkedIn, GitHub
 

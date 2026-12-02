@@ -1,11 +1,11 @@
 // terminal boot sequence
 const lines = [
   {t:'prompt', text:'$ whoami'},
-  {t:'out', text:'bharath_allampati — CSE undergrad, Full Stack Developer'},
+  {t:'out', text:'bharath_allampati — VIT CSE \'26 · Full Stack AI & Java Engineer'},
   {t:'prompt', text:'$ cat focus.txt'},
-  {t:'out', text:'java backend · databases · api development'},
+  {t:'out', text:'java · spring boot · microservices · kafka · react · typescript'},
   {t:'prompt', text:'$ status --check'},
-  {t:'out', text:'[ok] 6 projects shipped  [ok] 5 certs/programs completed  [ok] open to roles'},
+  {t:'out', text:'[ok] 9 projects shipped  [ok] 9 certs/programs completed  [ok] open to roles'},
 ];
 
 const termBody = document.getElementById('termBody');
