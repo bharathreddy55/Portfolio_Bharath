@@ -8,20 +8,6 @@ function onScroll(){
 document.addEventListener('scroll', onScroll);
 onScroll();
 
-// animate skills progress bars on scroll
-const skillBars = document.querySelectorAll('.sm-fill');
-const skillObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      const bar = e.target;
-      const pct = bar.getAttribute('data-pct');
-      bar.style.width = pct + '%';
-      skillObserver.unobserve(bar);
-    }
-  });
-}, {threshold: 0.1});
-skillBars.forEach(bar => skillObserver.observe(bar));
-
 // ---------- SeatSync Interactive Visualizer Logic ----------
 function toggleSeatSyncArch() {
   const arch = document.getElementById('seatsync-arch');
@@ -29,11 +15,11 @@ function toggleSeatSyncArch() {
   if (arch.style.display === 'none' || arch.style.display === '') {
     arch.style.display = 'flex';
     btn.setAttribute('aria-expanded', 'true');
-    btn.textContent = '📊 Hide System Design';
+    btn.textContent = 'Hide system design';
   } else {
     arch.style.display = 'none';
     btn.setAttribute('aria-expanded', 'false');
-    btn.textContent = '📊 System Design';
+    btn.textContent = 'System design';
   }
 }
 

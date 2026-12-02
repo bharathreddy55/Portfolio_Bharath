@@ -15,9 +15,9 @@
 <div class="trace-rail"><div class="trace-fill" id="traceFill"></div></div>
 
 <nav aria-label="Portfolio navigation">
-  <div class="wrap"><a class="brand" href="#top">Bharath<span>.</span></a>
+  <div class="wrap"><a class="brand" href="#top">Bharath<span> / </span>Allampati</a>
     <div class="navlinks">
-      <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#certs">Credentials</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#certs">Credentials</a><a href="#education">Education</a><a href="#contact">Contact ↗</a>
     </div>
   </div>
 </nav>
@@ -25,31 +25,31 @@
 <header class="hero" id="top">
   <div class="wrap hero-layout">
     <div class="hero-copy">
-      <p class="role">Full stack Java &amp; AI engineer</p>
-      <h1 class="hero-title">Bharath Kumar<br>Reddy Allampati<span class="accent">.</span></h1>
-      <p class="hero-sub">I build software that turns research questions into cited reports and keeps ticket bookings reliable when customers compete for the same seat.</p>
-      <p class="availability">Open to software engineering roles</p>
+      <p class="role">Software engineer <span>/</span> Java &amp; AI</p>
+      <h1 class="hero-title">Bharath Kumar<br>Reddy <span class="surname">Allampati.</span></h1>
+      <p class="hero-sub">I build Java systems that hold up under pressure, from ticket booking under contention to AI research with traceable sources.</p>
       <div class="hero-cta">
         <a class="btn primary" href="Bharath_Allampati_Resume.pdf" download>Download résumé ↓</a>
         <a class="btn ghost" href="#projects">Explore projects →</a>
         <a class="email-link" href="mailto:bharath02032508@gmail.com">Email me</a>
       </div>
     </div>
-    <figure class="portrait"><img src="Photos/bharath-profile.jpg" alt="Bharath Kumar Reddy Allampati"><figcaption><strong>VIT Vellore</strong><span>B.Tech CSE · Information Security · 2026</span></figcaption></figure>
+    <figure class="portrait"><div class="portrait-frame"><img src="Photos/bharath-profile.jpg" width="640" height="640" alt="Bharath Kumar Reddy Allampati"></div><figcaption><i aria-hidden="true"></i>Available for engineering roles</figcaption></figure>
   </div>
+<div class="wrap facts"><div><strong>VIT Vellore</strong><span>B.Tech · Class of 2026</span></div><div><strong>Information security</strong><span>Computer science specialization</span></div><div><strong>8.39 <small>/ 10</small></strong><span>Graduating CGPA</span></div></div>
 </header>
 
 <section id="projects">
   <div class="wrap">
     <div class="eyebrow">Projects</div>
-    <h2 class="sec-title">Selected engineering work</h2>
-    <p class="sec-desc">Nine projects across AI, distributed systems, and web applications.</p>
+    <h2 class="sec-title">Selected work<span class="accent">.</span></h2>
+    <p class="sec-desc">Two systems, from the engineering decisions to the working code.</p>
 
     <div class="proj-list">
-      <div class="proj reveal">
+      <article class="proj feature"><figure class="project-visual research-visual" aria-label="ResearchAgent produces cited reports"><div class="sheet" aria-hidden="true"><b>Research report</b><em></em><em></em><em></em><small>[1] &nbsp; [2] &nbsp; [3]</small></div><figcaption>Source verification</figcaption></figure>
         <div class="proj-meta">
           <div class="pid">AI research automation</div>
-          <div class="pname">ResearchAgent</div>
+          <h3 class="pname">ResearchAgent</h3>
           <div class="proj-stack">
             <span>Java 21</span><span>Spring Boot 3.3</span><span>LangChain4j</span><span>RabbitMQ</span><span>Redis SSE</span><span>PostgreSQL</span><span>Docker</span><span>React 18</span>
           </div>
@@ -66,12 +66,12 @@
             <a href="https://github.com/bharathreddy55/Research-Agent" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="proj reveal">
+      <article class="proj feature"><figure class="project-visual booking-visual" aria-label="SeatSync holds seats during checkout"><div class="seat-map" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>5-minute seat hold</figcaption></figure>
         <div class="proj-meta">
           <div class="pid">Distributed booking</div>
-          <div class="pname">SeatSync</div>
+          <h3 class="pname">SeatSync</h3>
           <div class="proj-stack">
             <span>Java 17+</span><span>Spring Boot 3.3</span><span>Spring Cloud</span><span>Kafka</span><span>Redis</span><span>PostgreSQL</span><span>Docker</span><span>React 19</span><span>TypeScript</span>
           </div>
@@ -86,8 +86,8 @@
           </ul></details>
           <div class="proj-links">
             <a href="https://github.com/bharathreddy55/SeatSync" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
-            <a href="https://seat-sync-ecru.vercel.app" class="proj-link demo" target="_blank" rel="noopener">⚡ Live Demo</a>
-            <button class="proj-link arch-toggle" id="seatsync-toggle-btn" aria-controls="seatsync-arch" aria-expanded="false" onclick="toggleSeatSyncArch()">📊 System Design</button>
+            <a href="https://seat-sync-ecru.vercel.app" class="proj-link demo" target="_blank" rel="noopener">Live demo ↗</a>
+            <button class="proj-link arch-toggle" id="seatsync-toggle-btn" aria-controls="seatsync-arch" aria-expanded="false" onclick="toggleSeatSyncArch()">System design</button>
           </div>
 
           <div class="arch-wrapper" id="seatsync-arch">
@@ -109,12 +109,14 @@
             </div>
           </div>
         </div>
-      </div>
+      </article>
 
+    </div>
+    <details class="archive"><summary>More projects <span>7 projects</span></summary><div class="archive-list">
       <div class="proj reveal">
         <div class="proj-meta">
-          <div class="pid">PROJECT // 03</div>
-          <div class="pname">Limitless Telegram Cloud Manager</div>
+
+          <h3 class="pname">Limitless Telegram Cloud Manager</h3>
           <div class="proj-stack">
             <span>TypeScript</span><span>React 19</span><span>Vite</span><span>Capacitor 8</span><span>IndexedDB</span><span>Telegram API</span>
           </div>
@@ -134,8 +136,8 @@
 
       <div class="proj reveal">
         <div class="proj-meta">
-          <div class="pid">PROJECT // 04</div>
-          <div class="pname">GateLabs Exam Prep Workspace</div>
+
+          <h3 class="pname">GateLabs Exam Prep Workspace</h3>
           <div class="proj-stack">
             <span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Firebase</span><span>Gemini AI</span><span>Chart.js</span><span>Playwright</span>
           </div>
@@ -155,8 +157,8 @@
 
       <div class="proj reveal">
         <div class="proj-meta">
-          <div class="pid">PROJECT // 05</div>
-          <div class="pname">AetherCast Streaming Platform</div>
+
+          <h3 class="pname">AetherCast Streaming Platform</h3>
           <div class="proj-stack">
             <span>React 18</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Supabase ES256</span><span>PWA</span><span>Gemini AI</span>
           </div>
@@ -176,8 +178,8 @@
 
       <div class="proj reveal">
         <div class="proj-meta">
-          <div class="pid">PROJECT // 06</div>
-          <div class="pname">AuraHabit RPG Habit Tracker</div>
+
+          <h3 class="pname">AuraHabit RPG Habit Tracker</h3>
           <div class="proj-stack">
             <span>Capacitor</span><span>Firebase</span><span>React</span><span>Android APK</span>
           </div>
@@ -197,8 +199,8 @@
 
       <div class="proj reveal">
         <div class="proj-meta">
-          <div class="pid">PROJECT // 07</div>
-          <div class="pname">Quiz-Me Examination Portal</div>
+
+          <h3 class="pname">Quiz-Me Examination Portal</h3>
           <div class="proj-stack">
             <span>Java</span><span>Spring MVC</span><span>MySQL</span><span>JavaScript</span><span>HTML/CSS</span>
           </div>
@@ -215,8 +217,8 @@
 
       <div class="proj reveal">
         <div class="proj-meta">
-          <div class="pid">PROJECT // 08</div>
-          <div class="pname">Smart Queue Alert System</div>
+
+          <h3 class="pname">Smart Queue Alert System</h3>
           <div class="proj-stack">
             <span>AWS Rekognition</span><span>S3</span><span>IAM</span><span>Python</span><span>Google Colab</span>
           </div>
@@ -233,8 +235,8 @@
 
       <div class="proj reveal">
         <div class="proj-meta">
-          <div class="pid">PROJECT // 09</div>
-          <div class="pname">Digital Watermarking System</div>
+
+          <h3 class="pname">Digital Watermarking System</h3>
           <div class="proj-stack">
             <span>Python</span><span>OpenCV</span><span>NumPy</span><span>LSB</span><span>DCT</span><span>QR Encoding</span>
           </div>
@@ -248,16 +250,16 @@
           <a href="https://github.com/bharathreddy55/Digital-Watermarking-Images" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
         </div>
       </div>
-    </div>
+    </div></details>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap">
     <div class="eyebrow">About</div>
-    <h2 class="sec-title">Backend-focused, full stack by capability.</h2>
+    <h2 class="sec-title">Behind the work.</h2>
     <div class="about-grid">
-      <div class="academic"><strong>8.39 <small>/ 10</small></strong><span>Graduating CGPA · VIT Vellore</span></div>
+      <div class="about-label">B.Tech CSE<br><span>Class of 2026</span></div>
       <div class="about-body reveal">
         <p class="lead">I'm a Computer Science graduate from Vellore Institute of Technology (VIT Vellore, Class of 2026), pairing enterprise Java &amp; full-stack engineering with a specialized degree in Information Security.</p>
         <p>I design and ship production-style distributed systems—from Spring Boot 3 microservices with Kafka, RabbitMQ, and Redis locks to LangChain4j multi-agent research loops and TypeScript/React web and Capacitor mobile apps.</p>
@@ -277,22 +279,19 @@
 <section id="skills">
   <div class="wrap">
     <div class="eyebrow">Skills &amp; Technologies</div>
-    <h2 class="sec-title">Technical Expertise</h2>
-    <p class="sec-desc">A layered breakdown of languages, backend architectures, frontend/mobile frameworks, databases, and security practices across my repositories.</p>
+    <h2 class="sec-title">Technical skills.</h2>
+    <p class="sec-desc">The tools I use to build, test, and ship software.</p>
 
     <div class="skills-card-grid reveal">
 
       <!-- Card 1: Backend & Core Languages -->
-      <div class="skill-module-card" style="--card-color: var(--copper);">
+      <div class="skill-module-card">
         <div class="sm-head">
-          <div class="sm-icon">☕</div>
           <div class="sm-meta">
             <div class="sm-title">Backend &amp; Core Languages</div>
             <div class="sm-sub">Server-side &amp; AI Orchestration</div>
           </div>
-          <div class="sm-pct">95%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="95"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">Java 21 (LTS)</span>
           <span class="sm-chip main">Spring Boot 3</span>
@@ -306,16 +305,13 @@
       </div>
 
       <!-- Card 2: Frontend & Mobile Engineering -->
-      <div class="skill-module-card" style="--card-color: var(--teal);">
+      <div class="skill-module-card">
         <div class="sm-head">
-          <div class="sm-icon">💻</div>
           <div class="sm-meta">
             <div class="sm-title">Frontend &amp; Mobile Engineering</div>
             <div class="sm-sub">Web Apps, PWAs &amp; Capacitor</div>
           </div>
-          <div class="sm-pct">90%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="90"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">React.js</span>
           <span class="sm-chip main">TypeScript</span>
@@ -328,16 +324,13 @@
       </div>
 
       <!-- Card 3: Databases, Cache & Messaging -->
-      <div class="skill-module-card" style="--card-color: #a78bfa;">
+      <div class="skill-module-card">
         <div class="sm-head">
-          <div class="sm-icon">🗄️</div>
           <div class="sm-meta">
             <div class="sm-title">Databases, Cache &amp; Messaging</div>
             <div class="sm-sub">Persistence &amp; Event Streaming</div>
           </div>
-          <div class="sm-pct">88%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="88"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">PostgreSQL</span>
           <span class="sm-chip main">Redis</span>
@@ -350,16 +343,13 @@
       </div>
 
       <!-- Card 4: Cloud & Security -->
-      <div class="skill-module-card" style="--card-color: #5fa8a0;">
+      <div class="skill-module-card">
         <div class="sm-head">
-          <div class="sm-icon">🛡️</div>
           <div class="sm-meta">
             <div class="sm-title">Cloud &amp; Security</div>
             <div class="sm-sub">Infrastructure, Auth &amp; Hardening</div>
           </div>
-          <div class="sm-pct">85%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="85"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">OWASP Top 10 Mitigation</span>
           <span class="sm-chip main">SSRF Defense &amp; Guardrails</span>
@@ -371,16 +361,13 @@
       </div>
 
       <!-- Card 5: CS Foundations -->
-      <div class="skill-module-card" style="--card-color: #f43f5e;">
+      <div class="skill-module-card">
         <div class="sm-head">
-          <div class="sm-icon">📚</div>
           <div class="sm-meta">
             <div class="sm-title">CS Foundations</div>
             <div class="sm-sub">Core Computer Science</div>
           </div>
-          <div class="sm-pct">92%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="92"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">Data Structures &amp; Algorithms</span>
           <span class="sm-chip main">OOP &amp; Multithreading</span>
@@ -392,16 +379,13 @@
       </div>
 
       <!-- Card 6: DevOps, AI & Tooling -->
-      <div class="skill-module-card" style="--card-color: #10b981;">
+      <div class="skill-module-card">
         <div class="sm-head">
-          <div class="sm-icon">🛠️</div>
           <div class="sm-meta">
             <div class="sm-title">DevOps, AI &amp; Tooling</div>
             <div class="sm-sub">Containers, Testing &amp; APIs</div>
           </div>
-          <div class="sm-pct">90%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="90"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">Docker / Compose</span>
           <span class="sm-chip main">Git / GitHub</span>
@@ -536,7 +520,7 @@
 <section id="education">
   <div class="wrap">
     <div class="eyebrow">Education</div>
-    <h2 class="sec-title">Path to here.</h2>
+    <h2 class="sec-title">Education.</h2>
     <div class="trace-list">
       <div class="hop reveal">
         <div class="yr mono">2022 — June 2026</div>
