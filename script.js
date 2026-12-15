@@ -1,7 +1,7 @@
 // terminal boot sequence
 const lines = [
   {t:'prompt', text:'$ whoami'},
-  {t:'out', text:'bharath_allampati — VIT CSE \'26 · Full Stack AI & Java Engineer'},
+  {t:'out', text:'bharath_allampati — VIT CSE \'26 · Full Stack Java Engineer'},
   {t:'prompt', text:'$ cat focus.txt'},
   {t:'out', text:'java · spring boot · microservices · kafka · react · typescript'},
   {t:'prompt', text:'$ status --check'},
