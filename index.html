@@ -15,7 +15,7 @@
 
 <nav>
   <div class="wrap">
-    <div class="brand">BHARATH</div>
+    <a class="brand" href="#top">BHARATH</a>
     <div class="navlinks">
       <a href="#about"><span class="num">01</span>About</a>
       <a href="#skills"><span class="num">02</span>Skills</a>
@@ -27,30 +27,38 @@
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
-    <div class="terminal">
+    <div class="terminal" title="Skip typing" tabindex="0" role="button" aria-label="Skip terminal typing">
       <div class="term-bar">
         <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
         <div class="term-title mono">session — ~/bharath</div>
       </div>
-      <div class="term-body mono" id="termBody"></div>
+      <div class="term-body mono" id="termBody">
+        <div class="line prompt">$ whoami</div>
+        <div class="line out">bharath_allampati — VIT CSE ’26 · Full Stack Java Engineer</div>
+        <div class="line prompt">$ cat focus.txt</div>
+        <div class="line out">java · spring boot · microservices · kafka · react · typescript</div>
+        <div class="line prompt">$ status --check</div>
+        <div class="line out">[ok] 9 projects  [ok] 9 credentials  [ok] open to roles</div>
+        <span class="cursor"></span>
+      </div>
     </div>
 
-    <h1 class="hero-title">Computer Science graduate building<br><span class="accent">full stack applications with Java.</span></h1>
-    <p class="hero-sub">Full Stack Java Engineer (B.Tech CSE — Information Security, VIT Vellore '26). I build distributed Spring Boot microservices, research tools, and TypeScript/React applications—with defensive security, SSRF guards, and concurrency safety built in.</p>
+    <h1 class="hero-title">Bharath Kumar Reddy Allampati<br><span class="accent">Full Stack Java Engineer</span></h1>
+    <p class="hero-sub">I build web applications with Spring Boot and React. My projects tackle problems like preventing double bookings and checking research claims against their sources.</p>
 
     <div class="hero-cta">
       <a href="#projects" class="btn primary">View projects →</a>
       <a href="mailto:bharath02032508@gmail.com" class="btn ghost">Email me</a>
-      <a href="Bharath_Allampati_Resume.pdf" download="Bharath_Allampati_Resume.pdf" class="btn ghost" style="border-color: var(--teal); color: var(--teal);">Resume ↓</a>
+      <a href="Bharath_Allampati_Resume.pdf" download="Bharath_Allampati_Resume.pdf" class="btn ghost" style="border-color: var(--teal); color: var(--teal);">Download résumé ↓</a>
     </div>
 
     <div class="status-bar">
       <div class="status-item"><div class="k">CGPA</div><div class="v">8.39<span class="unit">/10</span></div></div>
-      <div class="status-item"><div class="k">Certifications</div><div class="v">9<span class="unit">completed credentials</span></div></div>
-      <div class="status-item"><div class="k">Shipped Projects</div><div class="v">9<span class="unit">deployed/working</span></div></div>
-      <div class="status-item"><div class="k">Graduated</div><div class="v">June 2026<span class="unit">VIT Vellore</span></div></div>
+      <div class="status-item"><div class="k">Training &amp; certifications</div><div class="v">9<span class="unit"> credentials</span></div></div>
+      <div class="status-item"><div class="k">Projects</div><div class="v">9<span class="unit"> · 5 live demos</span></div></div>
+      <div class="status-item"><div class="k">Graduated</div><div class="v">June 2026<span class="unit"> VIT Vellore</span></div></div>
     </div>
   </div>
 </header>
@@ -58,7 +66,7 @@
 <section id="about">
   <div class="wrap">
     <div class="eyebrow">01 · About</div>
-    <h2 class="sec-title">Full stack development with Java.</h2>
+    <h2 class="sec-title">From Java services to React interfaces.</h2>
     <div class="about-grid">
       <div class="reveal">
         <div class="photo-card">
@@ -70,9 +78,9 @@
         </div>
       </div>
       <div class="about-body reveal">
-        <p class="lead">I'm a Computer Science graduate from Vellore Institute of Technology (VIT Vellore, Class of 2026), pairing enterprise Java &amp; full-stack engineering with a specialized degree in Information Security.</p>
-        <p>I design and ship production-style distributed systems—from Spring Boot 3 microservices with Kafka, RabbitMQ, and Redis locks to LangChain4j research tools and TypeScript/React web and Capacitor mobile apps.</p>
-        <p>Guided by my security background, I harden systems beyond the happy path using SSRF DNS pre-resolution, strict JWT (ES256) / OAuth2 &amp; CSRF protections, prompt-injection boundaries, and OWASP Top 10 mitigations.</p>
+        <p class="lead">I graduated from VIT Vellore in 2026 with a B.Tech in Computer Science and a specialization in Information Security.</p>
+        <p>I work across the stack, with a focus on backend reliability. In SeatSync, I used Redis to hold seats during checkout and Kafka to send booking updates. In ResearchAgent, I built a React dashboard that shows research progress as it happens.</p>
+        <p>My security background shapes how I design sign-in flows, protect user data, and check the links that automated tools follow.</p>
         <div class="focus-tags">
           <span>Java &amp; Spring Boot</span>
           <span>Microservices &amp; Kafka</span>
@@ -89,7 +97,7 @@
   <div class="wrap">
     <div class="eyebrow">02 · Skills &amp; Technologies</div>
     <h2 class="sec-title">Technical Expertise</h2>
-    <p class="sec-desc">A layered breakdown of languages, backend architectures, frontend/mobile frameworks, databases, and security practices across my repositories.</p>
+    <p class="sec-desc">My core stack is Java, Spring Boot, PostgreSQL, React, and TypeScript.</p>
 
     <div class="skills-card-grid reveal">
       
@@ -231,7 +239,7 @@
   <div class="wrap">
     <div class="eyebrow">03 · Projects</div>
     <h2 class="sec-title">Featured Projects</h2>
-    <p class="sec-desc">A selection of production-style systems spanning research tools, high-concurrency microservices, cross-platform apps, and cloud security tools.</p>
+    <p class="sec-desc">Explore the source code for eight projects or try one of five live demos.</p>
 
     <div class="proj-list">
       <div class="proj reveal">
@@ -244,10 +252,10 @@
         </div>
         <div class="proj-body">
           <ul>
-            <li>Architected a 7-agent autonomous research loop (Planner, Searcher, Reader, Verifier, Writer, Reflection Critic, Citation Validator) using Java 21, Spring Boot 3.3, and LangChain4j to produce cited PDF reports.</li>
-            <li>Built an asynchronous execution pipeline using RabbitMQ worker queues, PostgreSQL persistence, and Redis Pub/Sub streaming real-time progress via Server-Sent Events (SSE) to a React 18 / Vite dashboard.</li>
-            <li>Engineered production security &amp; cost guardrails: SSRF DNS pre-resolution with per-hop redirect validation (<code>SafeWebReader</code>), XML prompt-injection boundaries, BCrypt/CSRF auth, PDF resource isolation, and mid-run/daily spend caps.</li>
-            <li>Verified reliability with 40 passing automated tests and a 10-domain evaluation benchmark achieving an 84%–93% claim verification rate with quote-grounded provenance.</li>
+            <li>Built a research tool that turns a question into a PDF report with citations. Seven agents plan the search, review sources, and check claims.</li>
+            <li>Streamed live progress to React using Redis and server-sent events. RabbitMQ manages background jobs, and PostgreSQL stores results.</li>
+            <li>Added checks for unsafe links and redirects, isolated PDF generation, and capped spending per run and per day.</li>
+            <li>Passed 40 automated tests. Across ten subject areas, the system verified 84%–93% of claims against source quotations.</li>
           </ul>
           <div class="proj-links">
             <a href="https://github.com/bharathreddy55/Research-Agent" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
@@ -265,10 +273,10 @@
         </div>
         <div class="proj-body">
           <ul>
-            <li>Engineered a high-concurrency ticket booking microservices architecture using Spring Cloud API Gateway, Eureka Registry, and isolated per-service PostgreSQL databases.</li>
-            <li>Implemented Redis distributed seat locks (<code>SETNX</code> with 5-minute TTL) alongside JPA optimistic locking (<code>@Version</code>) and idempotent payments (<code>Idempotency-Key</code>, verified with Mockito tests) to prevent double-booking and duplicate charges.</li>
-            <li>Implemented stateless JWT authentication with a silent refresh loop (<code>accessToken</code> + <code>refreshToken</code> Axios interceptor) and event-driven Kafka notifications.</li>
-            <li>Built an interactive React 19 / TypeScript / Tailwind CSS v4 frontend featuring a live seat grid, checkout countdowns, and a concurrency stress-test simulator.</li>
+            <li>Built a ticket platform that handles multiple customers trying to book the same seat at once.</li>
+            <li>Held each seat for five minutes with Redis and used database version checks to prevent double bookings. Tested payment retries with Mockito to guard against duplicate charges.</li>
+            <li>Used Spring Cloud to route requests, JWT to manage sign-in, and Kafka to send booking notifications.</li>
+            <li>Built a live seat map, checkout countdown, and booking simulator in React and TypeScript.</li>
           </ul>
           <div class="proj-links">
             <a href="https://github.com/bharathreddy55/SeatSync" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
@@ -610,13 +618,13 @@
     <h1 class="contact-title">Open to Software Engineer &amp; Full Stack Java roles. <span class="accent">Let's talk.</span></h1>
     <div class="contact-row">
       <div class="contact-item"><div class="k">Email</div><div class="v"><a href="mailto:bharath02032508@gmail.com">bharath02032508@gmail.com</a></div></div>
-      <div class="contact-item"><div class="k">Phone</div><div class="v">+91-8977984507</div></div>
+      <div class="contact-item"><div class="k">Phone</div><div class="v"><a href="tel:+918977984507">+91-8977984507</a></div></div>
       <div class="contact-item"><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/bharath-allampati-cse/" target="_blank" rel="noopener">linkedin.com/in/bharath-allampati-cse</a></div></div>
       <div class="contact-item"><div class="k">GitHub</div><div class="v"><a href="https://github.com/bharathreddy55" target="_blank" rel="noopener">github.com/bharathreddy55</a></div></div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Bharath Kumar Reddy Allampati</span>
-      <span>Built with HTML / CSS / JS — deployable on GitHub Page / Vercel</span>
+      <a href="Bharath_Allampati_Resume.pdf" download>Download résumé ↓</a>
     </div>
   </div>
 </footer>

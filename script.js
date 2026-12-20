@@ -1,132 +1,102 @@
-// terminal boot sequence
-const lines = [
-  {t:'prompt', text:'$ whoami'},
-  {t:'out', text:'bharath_allampati — VIT CSE \'26 · Full Stack Java Engineer'},
-  {t:'prompt', text:'$ cat focus.txt'},
-  {t:'out', text:'java · spring boot · microservices · kafka · react · typescript'},
-  {t:'prompt', text:'$ status --check'},
-  {t:'out', text:'[ok] 9 projects shipped  [ok] 9 certs/programs completed  [ok] open to roles'},
-];
-
-const termBody = document.getElementById('termBody');
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const terminal = document.querySelector('.terminal');
-let li = 0;
-let currentTimeout = null;
-let isSkipped = false;
+const cursor = terminal.querySelector('.cursor');
+const lines = [...terminal.querySelectorAll('.line')];
+let typingFrame;
 
-function renderAllInstantly() {
-  isSkipped = true;
-  if (currentTimeout) clearTimeout(currentTimeout);
-  termBody.innerHTML = '';
-  lines.forEach(l => {
-    const el = document.createElement('div');
-    el.className = 'line ' + (l.t === 'prompt' ? 'prompt' : 'out');
-    el.textContent = l.text;
-    termBody.appendChild(el);
-  });
-  const cur = document.createElement('span');
-  cur.className = 'cursor';
-  termBody.appendChild(cur);
+// Reserve the final line breaks so typing never moves the résumé button.
+function finishTyping() {
+  cancelAnimationFrame(typingFrame);
+  for (const line of lines) line.style.removeProperty('clip-path');
+  cursor.style.visibility = 'visible';
+  for (const attr of ['role', 'tabindex', 'aria-label', 'title']) terminal.removeAttribute(attr);
+  terminal.removeEventListener('click', finishTyping);
+  terminal.removeEventListener('keydown', skipTyping);
 }
 
-function typeLine(line, cb){
-  if (isSkipped) return;
-  const el = document.createElement('div');
-  el.className = 'line ' + (line.t === 'prompt' ? 'prompt' : 'out');
-  termBody.appendChild(el);
-  let i = 0;
-  const speed = line.t === 'prompt' ? 12 : 5;
-  function step(){
-    if (isSkipped) return;
-    el.textContent = line.text.slice(0, i);
-    i++;
-    if(i <= line.text.length){
-      currentTimeout = setTimeout(step, speed);
-    } else {
-      cb();
-    }
+function skipTyping(event) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    finishTyping();
   }
-  step();
 }
 
-function runLines(){
-  if (isSkipped) return;
-  if(li >= lines.length){
-    const cur = document.createElement('span');
-    cur.className = 'cursor';
-    termBody.appendChild(cur);
-    return;
-  }
-  typeLine(lines[li], () => {
-    if (isSkipped) return;
-    li++;
-    currentTimeout = setTimeout(runLines, 60);
-  });
-}
-
-// Add click-to-skip interactivity
-if (terminal) {
-  terminal.style.cursor = 'pointer';
-  terminal.title = 'Click to skip typing animation';
-  terminal.addEventListener('click', () => {
-    if (!isSkipped && li < lines.length) {
-      renderAllInstantly();
-    }
-  });
-}
-
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  renderAllInstantly();
+if (motion.matches) {
+  finishTyping();
 } else {
-  runLines();
+  cursor.style.visibility = 'hidden';
+  lines.forEach(line => line.style.clipPath = 'inset(0 100% 0 0)');
+  terminal.addEventListener('click', finishTyping);
+  terminal.addEventListener('keydown', skipTyping);
+  motion.addEventListener('change', finishTyping, {once:true});
+  const start = performance.now();
+  function type(now) {
+    const elapsed = now - start;
+    if (elapsed >= lines.length * 205) return finishTyping();
+    lines.forEach((line, index) => {
+      const progress = Math.max(0, Math.min(1, (elapsed - index * 205) / 200));
+      line.style.clipPath = 'inset(0 ' + (100 - Math.floor(progress * 50) * 2) + '% 0 0)';
+    });
+    typingFrame = requestAnimationFrame(type);
+  }
+  typingFrame = requestAnimationFrame(type);
 }
 
-// scroll trace fill
 const fill = document.getElementById('traceFill');
-function onScroll(){
-  const h = document.documentElement;
-  const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
-  if (fill) fill.style.height = pct + '%';
+function updateScroll() {
+  const page = document.documentElement;
+  const range = page.scrollHeight - page.clientHeight;
+  fill.style.transform = 'scaleY(' + (range > 0 ? page.scrollTop / range : 0) + ')';
 }
-document.addEventListener('scroll', onScroll);
-onScroll();
+document.addEventListener('scroll', updateScroll, {passive:true});
+window.addEventListener('resize', updateScroll);
+updateScroll();
 
-// reveal on scroll
-const revealEls = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {threshold:0.15});
-revealEls.forEach(el => io.observe(el));
-
-// animate skills progress bars on scroll
-const skillBars = document.querySelectorAll('.sm-fill');
-const skillObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      const bar = e.target;
-      const pct = bar.getAttribute('data-pct');
-      bar.style.width = pct + '%';
-      skillObserver.unobserve(bar);
+const bars = document.querySelectorAll('.sm-fill');
+bars.forEach(bar => bar.style.width = bar.dataset.pct + '%');
+if ('IntersectionObserver' in window && !motion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const element = entry.target;
+      element.classList.add('in');
+      if (element.matches('.sm-fill')) element.style.transform = 'scaleX(1)';
+      observer.unobserve(element);
     }
+  }, {rootMargin:'0px 0px 45px'});
+  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  bars.forEach(bar => {
+    bar.style.transform = 'scaleX(0)';
+    observer.observe(bar);
   });
-}, {threshold: 0.1});
-skillBars.forEach(bar => skillObserver.observe(bar));
+}
 
 // ---------- INTERACTIVE PAPER AIRPLANE POINTER TRAIL ----------
 (function() {
   const canvas = document.getElementById('pointer-trail-canvas');
-  if (!canvas || window.matchMedia('(pointer: coarse)').matches) return;
-
-  // Add the custom cursor class to enable cursor: none in CSS
-  document.documentElement.classList.add('has-custom-cursor');
-
+  if (!canvas || !window.matchMedia('(pointer: fine)').matches) return;
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  let frame = 0;
+  function schedule() {
+    if (!frame && !motion.matches) frame = requestAnimationFrame(loop);
+  }
+  motion.addEventListener('change', () => {
+    document.documentElement.classList.remove('has-custom-cursor');
+    cancelAnimationFrame(frame);
+    frame = 0;
+    particles.length = 0;
+    hasMoved = false;
+    plane.opacity = plane.targetOpacity = 0;
+    ctx.clearRect(0, 0, width, height);
+  });
   let width = canvas.width = window.innerWidth;
   let height = canvas.height = window.innerHeight;
 
   window.addEventListener('resize', () => {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
+    schedule();
   });
 
   const plane = {
@@ -152,6 +122,9 @@ skillBars.forEach(bar => skillObserver.observe(bar));
 
   // Listen globally to mouse movements
   window.addEventListener('mousemove', (e) => {
+    if (motion.matches) return;
+    document.documentElement.classList.add('has-custom-cursor');
+    schedule();
     plane.targetX = e.clientX;
     plane.targetY = e.clientY;
     
@@ -166,29 +139,15 @@ skillBars.forEach(bar => skillObserver.observe(bar));
     plane.targetOpacity = 1;
   });
 
-  window.addEventListener('mouseleave', () => {
+  document.addEventListener('mouseleave', () => {
+    schedule();
     plane.targetOpacity = 0;
   });
 
   // Track hover states for interactive elements to scale the plane cursor
   document.addEventListener('mouseover', (e) => {
-    const target = e.target;
-    if (target && (
-      target.tagName === 'A' ||
-      target.tagName === 'BUTTON' ||
-      target.closest('a') ||
-      target.closest('button') ||
-      target.closest('.navlinks a') ||
-      target.closest('.proj-link') ||
-      target.closest('.btn') ||
-      target.classList.contains('btn') ||
-      target.classList.contains('terminal') ||
-      target.closest('.terminal')
-    )) {
-      isHoveringClickable = true;
-    } else {
-      isHoveringClickable = false;
-    }
+    isHoveringClickable = Boolean(e.target.closest('a, button, .arch-node, [role="button"]'));
+    if (hasMoved) schedule();
   });
 
   function spawnParticle(x, y, angle) {
@@ -409,10 +368,12 @@ skillBars.forEach(bar => skillObserver.observe(bar));
   function loop() {
     update();
     draw();
-    requestAnimationFrame(loop);
+    frame = 0;
+    const settling = Math.abs(plane.opacity - plane.targetOpacity) > .001 ||
+      Math.abs(plane.morph - plane.targetMorph) > .001 ||
+      Math.hypot(plane.x - plane.tailX, plane.y - plane.tailY) > .5;
+    if (particles.length || settling || (isHoveringClickable && plane.targetOpacity)) schedule();
   }
-
-  loop();
 })();
 
 // ---------- SeatSync Interactive Visualizer Logic ----------
