@@ -40,13 +40,13 @@
         <div class="line prompt">$ cat focus.txt</div>
         <div class="line out">java · spring boot · microservices · kafka · react · typescript</div>
         <div class="line prompt">$ status --check</div>
-        <div class="line out">[ok] 9 projects  [ok] 9 credentials  [ok] open to roles</div>
+        <div class="line out">[ok] 10 projects  [ok] 9 credentials  [ok] open to roles</div>
         <span class="cursor"></span>
       </div>
     </div>
 
     <h1 class="hero-title">Bharath Kumar Reddy Allampati<br><span class="accent">Full Stack Java Engineer</span></h1>
-    <p class="hero-sub">I build web applications with Spring Boot and React. My projects tackle problems like preventing double bookings and checking research claims against their sources.</p>
+    <p class="hero-sub">I build web applications with Spring Boot and React. My projects tackle problems like preventing double bookings and tracing research quotations to their sources.</p>
 
     <div class="hero-cta">
       <a href="#projects" class="btn primary">View projects →</a>
@@ -57,7 +57,7 @@
     <div class="status-bar">
       <div class="status-item"><div class="k">CGPA</div><div class="v">8.39<span class="unit">/10</span></div></div>
       <div class="status-item"><div class="k">Training &amp; certifications</div><div class="v">9<span class="unit"> credentials</span></div></div>
-      <div class="status-item"><div class="k">Projects</div><div class="v">9<span class="unit"> · 5 live demos</span></div></div>
+      <div class="status-item"><div class="k">Projects</div><div class="v">10<span class="unit"> · 5 live demos</span></div></div>
       <div class="status-item"><div class="k">Graduated</div><div class="v">June 2026<span class="unit"> VIT Vellore</span></div></div>
     </div>
   </div>
@@ -79,7 +79,7 @@
       </div>
       <div class="about-body reveal">
         <p class="lead">I graduated from VIT Vellore in 2026 with a B.Tech in Computer Science and a specialization in Information Security.</p>
-        <p>I work across the stack, with a focus on backend reliability. In SeatSync, I used Redis to hold seats during checkout and Kafka to send booking updates. In ResearchAgent, I built a React dashboard that shows research progress as it happens.</p>
+        <p>I work across the stack, with a focus on backend reliability. In SeatSync, I used PostgreSQL to reserve groups of seats during checkout and Kafka to send booking updates. In ResearchAgent, I built a React dashboard that shows research progress as it happens.</p>
         <p>My security background shapes how I design sign-in flows, protect user data, and check the links that automated tools follow.</p>
         <div class="focus-tags">
           <span>Java &amp; Spring Boot</span>
@@ -239,23 +239,22 @@
   <div class="wrap">
     <div class="eyebrow">03 · Projects</div>
     <h2 class="sec-title">Featured Projects</h2>
-    <p class="sec-desc">Explore the source code for eight projects or try one of five live demos.</p>
+    <p class="sec-desc">Explore the source code for nine projects or try one of five live demos.</p>
 
     <div class="proj-list">
       <div class="proj reveal">
         <div class="proj-meta">
           <div class="pid">PROJECT // 01</div>
-          <div class="pname">ResearchAgent AI Research Platform</div>
+          <div class="pname">Asynchronous Agentic Research &amp; Evidence Evaluation Platform <span>- ResearchAgent</span></div>
           <div class="proj-stack">
-            <span>Java 21</span><span>Spring Boot 3.3</span><span>LangChain4j</span><span>RabbitMQ</span><span>Redis SSE</span><span>PostgreSQL</span><span>Docker</span><span>React 18</span>
+            <span>Java 21</span><span>Spring Boot 3.3</span><span>LangChain4j</span><span>RabbitMQ</span><span>Redis</span><span>Server-sent events</span><span>PostgreSQL</span><span>Docker</span><span>React 18</span>
           </div>
         </div>
         <div class="proj-body">
           <ul>
-            <li>Built a research tool that turns a question into a PDF report with citations. Seven agents plan the search, review sources, and check claims.</li>
-            <li>Streamed live progress to React using Redis and server-sent events. RabbitMQ manages background jobs, and PostgreSQL stores results.</li>
-            <li>Added checks for unsafe links and redirects, isolated PDF generation, and capped spending per run and per day.</li>
-            <li>Passed 40 automated tests. Across ten subject areas, the system verified 84%–93% of claims against source quotations.</li>
+            <li>Built a seven-stage research workflow with Java, Spring Boot, and LangChain4j. Readers can trace quotations in the PDF report back to saved sources.</li>
+            <li>Stored each research request and its pending job in one PostgreSQL transaction. If RabbitMQ is unavailable, the dispatcher retries without losing the request.</li>
+            <li>Built a repeatable evaluation with seven synthetic cases to catch mismatched quotations, invalid citations, and missing uncertainty labels.</li>
           </ul>
           <div class="proj-links">
             <a href="https://github.com/bharathreddy55/Research-Agent" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
@@ -266,17 +265,16 @@
       <div class="proj reveal">
         <div class="proj-meta">
           <div class="pid">PROJECT // 02</div>
-          <div class="pname">SeatSync Ticket Booking Platform</div>
+          <div class="pname">Distributed Ticket Reservation &amp; Transaction Management System <span>- SeatSync</span></div>
           <div class="proj-stack">
             <span>Java 17+</span><span>Spring Boot 3.3</span><span>Spring Cloud</span><span>Kafka</span><span>Redis</span><span>PostgreSQL</span><span>Docker</span><span>React 19</span><span>TypeScript</span>
           </div>
         </div>
         <div class="proj-body">
           <ul>
-            <li>Built a ticket platform that handles multiple customers trying to book the same seat at once.</li>
-            <li>Held each seat for five minutes with Redis and used database version checks to prevent double bookings. Tested payment retries with Mockito to guard against duplicate charges.</li>
-            <li>Used Spring Cloud to route requests, JWT to manage sign-in, and Kafka to send booking notifications.</li>
-            <li>Built a live seat map, checkout countdown, and booking simulator in React and TypeScript.</li>
+            <li>Used PostgreSQL row locks to hold up to 10 seats together for five minutes. If one seat is unavailable, the request leaves no partial reservation.</li>
+            <li>Made simulated checkout safe to retry in Spring Boot. Matching requests reuse the saved payment attempt, and a worker resumes pending confirmations after a restart.</li>
+            <li>Wrote PostgreSQL integration tests for competing reservations, checking that only one group wins and the other keeps no partial hold.</li>
           </ul>
           <div class="proj-links">
             <a href="https://github.com/bharathreddy55/SeatSync" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
@@ -303,12 +301,12 @@
                 <div class="node-name">Microservices</div>
               </div>
               <div class="arch-node" onclick="showArchInfo('redis', this)">
-                <div class="node-type">Locks Cache</div>
-                <div class="node-name">Redis TTL Hold</div>
+                <div class="node-type">Sessions</div>
+                <div class="node-name">Redis session checks</div>
               </div>
               <div class="arch-node" onclick="showArchInfo('db', this)">
                 <div class="node-type">Database</div>
-                <div class="node-name">Postgres JPA</div>
+                <div class="node-name">PostgreSQL row locks</div>
               </div>
               <div class="arch-node" onclick="showArchInfo('kafka', this)">
                 <div class="node-type">Event Bus</div>
@@ -325,8 +323,8 @@
             </div>
             
             <div class="arch-explanation" id="seatsync-explanation">
-              <h4 id="arch-explain-title">// System Design Auditing</h4>
-              <p id="arch-explain-text">Click any node in the grid above to audit its engineering role in managing high-concurrency seat locking, double-booking prevention, and asynchronous decoupled workflows.</p>
+              <h4 id="arch-explain-title">// SeatSync architecture</h4>
+              <p id="arch-explain-text">Select a component to see how SeatSync handles reservations, checkout retries, and booking updates.</p>
             </div>
           </div>
         </div>
@@ -335,16 +333,16 @@
       <div class="proj reveal">
         <div class="proj-meta">
           <div class="pid">PROJECT // 03</div>
-          <div class="pname">Limitless Telegram Cloud Manager</div>
+          <div class="pname">Cross-Platform Cloud File Management System <span>- Limitless</span></div>
           <div class="proj-stack">
             <span>TypeScript</span><span>React 19</span><span>Vite</span><span>Capacitor 8</span><span>IndexedDB</span><span>Telegram API</span>
           </div>
         </div>
         <div class="proj-body">
           <ul>
-            <li>Engineered a cross-platform cloud file manager turning Telegram Saved Messages and archived private subgroups into unlimited personal storage using TypeScript, React 19, and <code>@mtcute/web</code>.</li>
-            <li>Implemented a date-grouped photo/video gallery, nested child albums, favorites, tag filters, duplicate upload detection, and versioned JSON organization backup/restore backed by IndexedDB.</li>
-            <li>Extended the shared core to Android via Capacitor 8 (SDK 36), protecting saved Telegram sessions with Android Keystore and integrating native file picking, Downloads saving, and checksum-verified transfers.</li>
+            <li>Built a React and TypeScript file manager for Telegram. Users can browse photos by date, search files, and organize attachments across private chats.</li>
+            <li>Saved albums, tags, and favorites in IndexedDB. Users can export and restore that organization without copying the underlying files.</li>
+            <li>Shared the web interface across Android and iOS with Capacitor. Android Keystore and iOS Keychain protect saved sign-ins.</li>
           </ul>
           <div class="proj-links">
             <a href="https://github.com/bharathreddy55/Limitless" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
@@ -356,16 +354,16 @@
       <div class="proj reveal">
         <div class="proj-meta">
           <div class="pid">PROJECT // 04</div>
-          <div class="pname">GateLabs Exam Prep Workspace</div>
+          <div class="pname">Intelligent Examination &amp; Performance Analytics Platform <span>- GateLabs / GATE Flow</span></div>
           <div class="proj-stack">
-            <span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Firebase</span><span>Gemini AI</span><span>Chart.js</span><span>Playwright</span>
+            <span>JavaScript</span><span>Vite</span><span>Tailwind CSS</span><span>Firebase</span><span>Chart.js</span><span>Playwright</span>
           </div>
         </div>
         <div class="proj-body">
           <ul>
-            <li>Built a multi-exam preparation platform supporting GATE CS &amp; IT (MCQ, MSQ, numeric), APPSC Group 2, RRB Station Master CBT/CBAT, and SBI Clerk Prelims with exam-accurate marking rules.</li>
-            <li>Implemented realistic CBT constraints including a draggable scientific calculator, question palette navigation, countdown timers, and Chart.js mistake analytics with missed-question revision filters.</li>
-            <li>Integrated an optional Gemini AI concept tutor behind a protected AI proxy, account-scoped Firebase persistence, and automated Playwright browser verification.</li>
+            <li>Built timed practice exams for GATE, APPSC Group 2, RRB Station Master, and SBI Clerk. Each exam applies its own marking rules.</li>
+            <li>Used Chart.js to show mistake patterns and added filters so students can retry missed questions or revisit bookmarked ones.</li>
+            <li>Added Playwright checks for exam flows and sign-in recovery, plus Firebase emulator tests for access rules.</li>
           </ul>
           <div class="proj-links">
             <a href="https://github.com/bharathreddy55/GateLabs" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
@@ -377,16 +375,16 @@
       <div class="proj reveal">
         <div class="proj-meta">
           <div class="pid">PROJECT // 05</div>
-          <div class="pname">AetherCast Streaming Platform</div>
+          <div class="pname">AI-Enhanced Podcast Publishing &amp; Content Management Platform <span>- AetherCast</span></div>
           <div class="proj-stack">
             <span>React 18</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Supabase ES256</span><span>PWA</span><span>Gemini AI</span>
           </div>
         </div>
         <div class="proj-body">
           <ul>
-            <li>Engineered a MERN audio streaming platform with a persistent global player, Service Worker PWA offline audio caching, live word-synced transcripts, and an in-browser recording booth with Canvas waveform visualization.</li>
-            <li>Secured REST APIs using Supabase Auth with asymmetric ES256 JWT validation and built a role-based Admin Command Center for user management and content moderation.</li>
-            <li>Integrated Google Gemini 1.5 Flash for automated episode summaries and smart tagging, alongside real-time multi-user listening parties.</li>
+            <li>Built a React recording studio with a live Canvas waveform so creators could record and preview podcast episodes in the browser.</li>
+            <li>Connected Gemini to the publishing flow to draft episode summaries and search tags from transcripts or descriptions.</li>
+            <li>Kept audio playing as listeners navigated between pages and used a service worker to make cached episodes available offline.</li>
           </ul>
           <div class="proj-links">
             <a href="https://github.com/bharathreddy55/AetherCast-MERN" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
@@ -398,16 +396,16 @@
       <div class="proj reveal">
         <div class="proj-meta">
           <div class="pid">PROJECT // 06</div>
-          <div class="pname">AuraHabit RPG Habit Tracker</div>
+          <div class="pname">Gamified Habit Management &amp; Behavioral Analytics Platform <span>- AuraHabit</span></div>
           <div class="proj-stack">
-            <span>Capacitor</span><span>Firebase</span><span>React</span><span>Android APK</span>
+            <span>JavaScript</span><span>Firebase Auth</span><span>Firestore</span><span>Android</span>
           </div>
         </div>
         <div class="proj-body">
           <ul>
-            <li>Built a gamified RPG Habit &amp; Goal Tracker blending an Anime Card Battler aesthetic with a Nordic Ice Fog UI system.</li>
-            <li>Implemented daily habit streaks, goal progression loops, and weekly trend analytics synced via Firebase.</li>
-            <li>Packaged for mobile alongside the deployed web application as a cross-platform Capacitor Android build.</li>
+            <li>Turned daily check-ins into game rewards with JavaScript. Weekly charts let users compare completion patterns over time.</li>
+            <li>Synced signed-in activity through Firebase Firestore and kept guest activity on the device.</li>
+            <li>Android build 6 passed 49 local tests, including checks for saved shop data and daily logs after screen rotation.</li>
           </ul>
           <div class="proj-links">
             <a href="https://aura-habit-roan.vercel.app" class="proj-link demo" target="_blank" rel="noopener">⚡ Live Web App</a>
@@ -419,16 +417,16 @@
       <div class="proj reveal">
         <div class="proj-meta">
           <div class="pid">PROJECT // 07</div>
-          <div class="pname">Quiz-Me Examination Portal</div>
+          <div class="pname">Programming Assessment &amp; Recommendation System <span>- QuizMe</span></div>
           <div class="proj-stack">
             <span>Java</span><span>Spring MVC</span><span>MySQL</span><span>JavaScript</span><span>HTML/CSS</span>
           </div>
         </div>
         <div class="proj-body">
           <ul>
-            <li>Built a Spring MVC &amp; MySQL online examination portal featuring automated scoring and structured session tracking.</li>
-            <li>Implemented student feedback sentiment analysis and an intelligent topic recommendation workflow based on quiz outcomes.</li>
-            <li>Decoupled question metadata loading from the assessment evaluation engine for responsive client performance.</li>
+            <li>Built a Spring MVC assessment portal where learners choose a programming language and topic, take a quiz, and see their score and leaderboard rank.</li>
+            <li>Used MySQL score history to recommend what to practice next. Students can retry the same topic or switch to a suggested one.</li>
+            <li>Classified written feedback as positive or negative and gave administrators a report to guide quiz revisions.</li>
           </ul>
           <a href="https://github.com/bharathreddy55/Quiz---Me" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
         </div>
@@ -437,16 +435,15 @@
       <div class="proj reveal">
         <div class="proj-meta">
           <div class="pid">PROJECT // 08</div>
-          <div class="pname">Smart Queue Alert System</div>
+          <div class="pname">Cloud-Based Computer Vision Queue Monitoring System <span>- Smart Queue Alert</span></div>
           <div class="proj-stack">
             <span>AWS Rekognition</span><span>S3</span><span>IAM</span><span>Python</span><span>Google Colab</span>
           </div>
         </div>
         <div class="proj-body">
           <ul>
-            <li>Engineered a serverless computer-vision queue monitoring PoC leveraging AWS Rekognition for real-time person detection and crowd density estimation.</li>
-            <li>Developed a Python pipeline in Google Colab to process uploaded images, render annotated bounding boxes, and classify congestion into Low, Moderate, and Crowded alerts.</li>
-            <li>Configured Amazon S3 storage workflows with fine-grained AWS IAM roles for credential isolation within the AWS Free Tier.</li>
+            <li>Built a Python prototype that estimates canteen queue length from an uploaded photo. Amazon S3 stores the image and Rekognition detects people.</li>
+            <li>Drew a box around each detection in Google Colab so reviewers can check the count. The result includes a Low, Moderate, or Crowded alert.</li>
           </ul>
           <a href="https://github.com/bharathreddy55/Smart-Queue-Alert-System" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
         </div>
@@ -455,18 +452,34 @@
       <div class="proj reveal">
         <div class="proj-meta">
           <div class="pid">PROJECT // 09</div>
-          <div class="pname">Digital Watermarking System</div>
+          <div class="pname">Spatial and Frequency Domain Image Watermarking System <span>- Digital Watermarking</span></div>
           <div class="proj-stack">
             <span>Python</span><span>OpenCV</span><span>NumPy</span><span>LSB</span><span>DCT</span><span>QR Encoding</span>
           </div>
         </div>
         <div class="proj-body">
           <ul>
-            <li>Developed an image watermarking and copyright verification framework implementing Least Significant Bit (LSB) and Discrete Cosine Transform (DCT) embedding methods.</li>
-            <li>Designed an end-to-end pipeline covering QR-code generation, block-wise coefficient adjustment, and high-fidelity image reconstruction.</li>
-            <li>Evaluated system robustness under compression attacks and Gaussian noise, verifying high Peak Signal-to-Noise Ratio (PSNR) retrieval.</li>
+            <li>Built a Python tool with OpenCV and NumPy to embed a hidden watermark and extract it later for comparison with the original mark.</li>
+            <li>Implemented two ways to store the mark, one in pixel values and one in frequency coefficients, so the same image can be tested with both methods.</li>
           </ul>
           <a href="https://github.com/bharathreddy55/Digital-Watermarking-Images" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="proj-meta">
+          <div class="pid">PROJECT // 10</div>
+          <div class="pname">Personal Engineering Portfolio &amp; Project Showcase <span>- Portfolio</span></div>
+          <div class="proj-stack">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span>
+          </div>
+        </div>
+        <div class="proj-body">
+          <ul>
+            <li>Built a responsive HTML and CSS portfolio that brings ten projects, nine repository links, five demos, and a downloadable résumé into one place.</li>
+            <li>Reserved space for the JavaScript terminal so the résumé button stays put during typing. Added keyboard skipping and support for reduced motion.</li>
+          </ul>
+          <a href="https://github.com/bharathreddy55/Portfolio_Bharath" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
         </div>
       </div>
     </div>

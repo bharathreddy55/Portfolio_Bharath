@@ -407,24 +407,24 @@ const nodeInfo = {
     text: "The event service manages seat maps and event metadata. The booking service orchestrates distributed transactions, locks, and payments."
   },
   redis: {
-    title: "// Locks Cache: Redis Distributed Holds",
-    text: "Uses Redis 'SETNX' commands to reserve a selected seat for 5 minutes (TTL). Automatically releases the hold back to 'Available' on expiration."
+    title: "// Redis session checks",
+    text: "The user, booking, and event services check Redis to see whether the session behind an access token is still active."
   },
   db: {
-    title: "// Relational Data: PostgreSQL (JPA & Optimistic Locking)",
-    text: "Utilizes @Version annotations to throw ObjectOptimisticLockingFailureException on simultaneous writes to the same seat record, neutralizing race conditions."
+    title: "// PostgreSQL row locks",
+    text: "The event service locks the selected seat rows and reserves them in one transaction. All seats share one hold ID and a five-minute deadline."
   },
   kafka: {
     title: "// Event Bus: Apache Kafka Broker",
     text: "Dispatches events asynchronously when booking transactions succeed. Allows Event and Booking services to trigger user notifications without blocking."
   },
   notification: {
-    title: "// Workers: Notification Microservice",
-    text: "Listens to Kafka topics and dispatches real-time transactional Email and SMS notifications to the user without slowing down main checkout operations."
+    title: "// Booking notifications",
+    text: "A worker consumes Kafka events and sends confirmations separately from checkout."
   },
   idempotency: {
-    title: "// Safety Net: Payment Idempotency Keys",
-    text: "Enforces unique 'Idempotency-Key' HTTP headers. If an API request retries due to a network glitch, it returns the cached result without double-charging the user's card."
+    title: "// Checkout retries",
+    text: "The demo payment endpoint reuses a saved attempt when the booking and idempotency key match. No real card is charged."
   }
 };
 
