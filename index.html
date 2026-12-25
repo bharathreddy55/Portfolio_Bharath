@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bharath Kumar Reddy Allampati — Full Stack Java Engineer</title>
+<meta name="description" content="Bharath Kumar Reddy Allampati, 2026 Computer Science graduate from VIT Vellore. Explore my work in distributed systems, AI, and web development, and download my résumé.">
+<title>Bharath Kumar Reddy Allampati — Software Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,10 +14,11 @@
 
 <div class="trace-rail"><div class="trace-fill" id="traceFill"></div></div>
 
-<nav>
+<nav aria-label="Portfolio">
   <div class="wrap">
     <a class="brand" href="#top">BHARATH</a>
-    <div class="navlinks">
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="sections">Menu</button>
+    <div class="navlinks" id="sections">
       <a href="#about"><span class="num">01</span>About</a>
       <a href="#skills"><span class="num">02</span>Skills</a>
       <a href="#projects"><span class="num">03</span>Projects</a>
@@ -36,17 +38,17 @@
       </div>
       <div class="term-body mono" id="termBody">
         <div class="line prompt">$ whoami</div>
-        <div class="line out">bharath_allampati — VIT CSE ’26 · Full Stack Java Engineer</div>
+        <div class="line out">bharath_allampati — VIT CSE ’26 · Software Engineer</div>
         <div class="line prompt">$ cat focus.txt</div>
-        <div class="line out">java · spring boot · microservices · kafka · react · typescript</div>
+        <div class="line out">java · python · spring boot · react · distributed systems · AI</div>
         <div class="line prompt">$ status --check</div>
         <div class="line out">[ok] 10 projects  [ok] 9 credentials  [ok] open to roles</div>
         <span class="cursor"></span>
       </div>
     </div>
 
-    <h1 class="hero-title">Bharath Kumar Reddy Allampati<br><span class="accent">Full Stack Java Engineer</span></h1>
-    <p class="hero-sub">I build web applications with Spring Boot and React. My projects tackle problems like preventing double bookings and tracing research quotations to their sources.</p>
+    <h1 class="hero-title">Bharath Kumar Reddy Allampati<br><span class="accent">Software Engineer</span></h1>
+    <p class="hero-sub">I graduated from VIT Vellore in 2026 with a degree in Computer Science. I’ve built systems that prevent double bookings, evaluate research sources with AI, and estimate queue lengths from photos.</p>
 
     <div class="hero-cta">
       <a href="#projects" class="btn primary">View projects →</a>
@@ -57,7 +59,7 @@
     <div class="status-bar">
       <div class="status-item"><div class="k">CGPA</div><div class="v">8.39<span class="unit">/10</span></div></div>
       <div class="status-item"><div class="k">Training &amp; certifications</div><div class="v">9<span class="unit"> credentials</span></div></div>
-      <div class="status-item"><div class="k">Projects</div><div class="v">10<span class="unit"> · 5 live demos</span></div></div>
+      <div class="status-item"><div class="k">Projects</div><div class="v">10<span class="unit"> · 4 demos</span></div></div>
       <div class="status-item"><div class="k">Graduated</div><div class="v">June 2026<span class="unit"> VIT Vellore</span></div></div>
     </div>
   </div>
@@ -66,21 +68,21 @@
 <section id="about">
   <div class="wrap">
     <div class="eyebrow">01 · About</div>
-    <h2 class="sec-title">From Java services to React interfaces.</h2>
+    <h2 class="sec-title">How I build reliable applications</h2>
     <div class="about-grid">
       <div class="reveal">
         <div class="photo-card">
           <img src="Photos/bharath-profile.jpg" alt="Portrait of Bharath Kumar Reddy Allampati">
           <div class="photo-cap">
-            <span>bharath.profile.jpg</span>
-            <span class="live">verified</span>
+            <span>Bharath Allampati</span>
+            <span class="live">Open to work</span>
           </div>
         </div>
       </div>
       <div class="about-body reveal">
-        <p class="lead">I graduated from VIT Vellore in 2026 with a B.Tech in Computer Science and a specialization in Information Security.</p>
-        <p>I work across the stack, with a focus on backend reliability. In SeatSync, I used PostgreSQL to reserve groups of seats during checkout and Kafka to send booking updates. In ResearchAgent, I built a React dashboard that shows research progress as it happens.</p>
-        <p>My security background shapes how I design sign-in flows, protect user data, and check the links that automated tools follow.</p>
+        <p class="lead">My B.Tech in Computer Science focused on Information Security. That training shapes the questions I ask when I design a service.</p>
+        <p>What happens when two people try to book the same seats? In <a href="#seatsync">SeatSync</a>, I used PostgreSQL transactions to keep a group booking together, even when requests overlap.</p>
+        <p>What if a background job fails? In <a href="#researchagent">ResearchAgent</a>, I saved each request before sending it to a worker so the system can retry after an interruption.</p>
         <div class="focus-tags">
           <span>Java &amp; Spring Boot</span>
           <span>Microservices &amp; Kafka</span>
@@ -96,8 +98,8 @@
 <section id="skills">
   <div class="wrap">
     <div class="eyebrow">02 · Skills &amp; Technologies</div>
-    <h2 class="sec-title">Technical Expertise</h2>
-    <p class="sec-desc">My core stack is Java, Spring Boot, PostgreSQL, React, and TypeScript.</p>
+    <h2 class="sec-title">Skills in practice</h2>
+    <p class="sec-desc">Each skill area links to a project where I applied it.</p>
 
     <div class="skills-card-grid reveal">
       
@@ -107,11 +109,9 @@
           <div class="sm-icon">☕</div>
           <div class="sm-meta">
             <div class="sm-title">Backend &amp; Core Languages</div>
-            <div class="sm-sub">Server-side development</div>
+            <div class="sm-sub"><a href="#seatsync">SeatSync</a> · Retrying checkout safely with Spring Boot</div>
           </div>
-          <div class="sm-pct">95%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="95"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">Java 21 (LTS)</span>
           <span class="sm-chip main">Spring Boot 3</span>
@@ -130,11 +130,9 @@
           <div class="sm-icon">💻</div>
           <div class="sm-meta">
             <div class="sm-title">Frontend &amp; Mobile Engineering</div>
-            <div class="sm-sub">Web Apps, PWAs &amp; Capacitor</div>
+            <div class="sm-sub"><a href="#limitless">Limitless</a> · Sharing a React app across web, Android, and iOS</div>
           </div>
-          <div class="sm-pct">90%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="90"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">React.js</span>
           <span class="sm-chip main">TypeScript</span>
@@ -152,11 +150,9 @@
           <div class="sm-icon">🗄️</div>
           <div class="sm-meta">
             <div class="sm-title">Databases, Cache &amp; Messaging</div>
-            <div class="sm-sub">Persistence &amp; Event Streaming</div>
+            <div class="sm-sub"><a href="#researchagent">ResearchAgent</a> · Recovering queued jobs with PostgreSQL and RabbitMQ</div>
           </div>
-          <div class="sm-pct">88%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="88"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">PostgreSQL</span>
           <span class="sm-chip main">Redis</span>
@@ -164,7 +160,7 @@
           <span class="sm-chip">RabbitMQ</span>
           <span class="sm-chip">MySQL</span>
           <span class="sm-chip">MongoDB Atlas</span>
-          <span class="sm-chip">Firebase / IndexedDB</span>
+          <span class="sm-chip">Firestore</span><span class="sm-chip">IndexedDB</span>
         </div>
       </div>
 
@@ -174,18 +170,16 @@
           <div class="sm-icon">🛡️</div>
           <div class="sm-meta">
             <div class="sm-title">Cloud &amp; Security</div>
-            <div class="sm-sub">Infrastructure, Auth &amp; Hardening</div>
+            <div class="sm-sub"><a href="#smart-queue">Smart Queue Alert</a> · Counting people in images with Amazon Rekognition</div>
           </div>
-          <div class="sm-pct">85%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="85"></div></div>
         <div class="sm-chips">
-          <span class="sm-chip main">OWASP Top 10 Mitigation</span>
-          <span class="sm-chip main">SSRF Defense &amp; Guardrails</span>
+          <span class="sm-chip main">OWASP Top 10</span>
+          <span class="sm-chip main">SSRF prevention</span>
           <span class="sm-chip">JWT (ES256) / OAuth2 / CSRF</span>
           <span class="sm-chip">AWS (S3, Rekognition, IAM)</span>
           <span class="sm-chip">Supabase Auth</span>
-          <span class="sm-chip">SIEM / Wireshark / Keystore</span>
+          <span class="sm-chip">Android Keystore</span>
         </div>
       </div>
 
@@ -195,16 +189,14 @@
           <div class="sm-icon">📚</div>
           <div class="sm-meta">
             <div class="sm-title">CS Foundations</div>
-            <div class="sm-sub">Core Computer Science</div>
+            <div class="sm-sub"><a href="#seatsync">SeatSync</a> · Handling concurrent reservations with row locks</div>
           </div>
-          <div class="sm-pct">92%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="92"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">Data Structures &amp; Algorithms</span>
           <span class="sm-chip main">OOP &amp; Multithreading</span>
           <span class="sm-chip">System Design</span>
-          <span class="sm-chip">DBMS Architecture</span>
+          <span class="sm-chip">Database transactions</span>
           <span class="sm-chip">Operating Systems</span>
           <span class="sm-chip">Computer Networks</span>
         </div>
@@ -215,16 +207,14 @@
         <div class="sm-head">
           <div class="sm-icon">🛠️</div>
           <div class="sm-meta">
-            <div class="sm-title">DevOps, AI &amp; Tooling</div>
-            <div class="sm-sub">Containers, Testing &amp; APIs</div>
+            <div class="sm-title">Testing &amp; developer tools</div>
+            <div class="sm-sub"><a href="#gatelabs">GateLabs</a> · Checking exam flows with Playwright</div>
           </div>
-          <div class="sm-pct">90%</div>
         </div>
-        <div class="sm-bar"><div class="sm-fill" data-pct="90"></div></div>
         <div class="sm-chips">
           <span class="sm-chip main">Docker / Compose</span>
           <span class="sm-chip main">Git / GitHub</span>
-          <span class="sm-chip">Google Gemini API</span>
+          <span class="sm-chip">GitHub Actions</span>
           <span class="sm-chip">Playwright / Mockito</span>
           <span class="sm-chip">Postman</span>
           <span class="sm-chip">Vercel / Render</span>
@@ -239,10 +229,10 @@
   <div class="wrap">
     <div class="eyebrow">03 · Projects</div>
     <h2 class="sec-title">Featured Projects</h2>
-    <p class="sec-desc">Explore the source code for nine projects or try one of five live demos.</p>
+    <p class="sec-desc">Explore the source code for nine projects or try one of four project demos.</p>
 
     <div class="proj-list">
-      <div class="proj reveal">
+      <div class="proj reveal" id="researchagent">
         <div class="proj-meta">
           <div class="pid">PROJECT // 01</div>
           <div class="pname">Asynchronous Agentic Research &amp; Evidence Evaluation Platform <span>- ResearchAgent</span></div>
@@ -262,7 +252,7 @@
         </div>
       </div>
 
-      <div class="proj reveal">
+      <div class="proj reveal" id="seatsync">
         <div class="proj-meta">
           <div class="pid">PROJECT // 02</div>
           <div class="pname">Distributed Ticket Reservation &amp; Transaction Management System <span>- SeatSync</span></div>
@@ -279,50 +269,50 @@
           <div class="proj-links">
             <a href="https://github.com/bharathreddy55/SeatSync" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
             <a href="https://seat-sync-ecru.vercel.app" class="proj-link demo" target="_blank" rel="noopener">⚡ Live Demo</a>
-            <button class="proj-link arch-toggle" id="seatsync-toggle-btn" onclick="toggleSeatSyncArch()">📊 System Design</button>
+            <button class="proj-link arch-toggle" aria-expanded="false" aria-controls="seatsync-arch" id="seatsync-toggle-btn" onclick="toggleSeatSyncArch()">📊 System Design</button>
           </div>
           
           <div class="arch-wrapper" id="seatsync-arch">
             <div class="arch-grid">
-              <div class="arch-node" onclick="showArchInfo('client', this)">
-                <div class="node-type">Frontend</div>
-                <div class="node-name">React Client</div>
-              </div>
-              <div class="arch-node" onclick="showArchInfo('gateway', this)">
-                <div class="node-type">Routing</div>
-                <div class="node-name">API Gateway</div>
-              </div>
-              <div class="arch-node" onclick="showArchInfo('eureka', this)">
-                <div class="node-type">Discovery</div>
-                <div class="node-name">Eureka Registry</div>
-              </div>
-              <div class="arch-node" onclick="showArchInfo('services', this)">
-                <div class="node-type">Core Logic</div>
-                <div class="node-name">Microservices</div>
-              </div>
-              <div class="arch-node" onclick="showArchInfo('redis', this)">
-                <div class="node-type">Sessions</div>
-                <div class="node-name">Redis session checks</div>
-              </div>
-              <div class="arch-node" onclick="showArchInfo('db', this)">
-                <div class="node-type">Database</div>
-                <div class="node-name">PostgreSQL row locks</div>
-              </div>
-              <div class="arch-node" onclick="showArchInfo('kafka', this)">
-                <div class="node-type">Event Bus</div>
-                <div class="node-name">Apache Kafka</div>
-              </div>
-              <div class="arch-node" onclick="showArchInfo('notification', this)">
-                <div class="node-type">Decoupled</div>
-                <div class="node-name">Notification Dispatch</div>
-              </div>
-              <div class="arch-node" onclick="showArchInfo('idempotency', this)">
-                <div class="node-type">Safety</div>
-                <div class="node-name">Idempotency Keys</div>
-              </div>
+              <button type="button" class="arch-node" onclick="showArchInfo('client', this)">
+                <span class="node-type">Frontend</span>
+                <span class="node-name">React Client</span>
+              </button>
+              <button type="button" class="arch-node" onclick="showArchInfo('gateway', this)">
+                <span class="node-type">Routing</span>
+                <span class="node-name">API Gateway</span>
+              </button>
+              <button type="button" class="arch-node" onclick="showArchInfo('eureka', this)">
+                <span class="node-type">Discovery</span>
+                <span class="node-name">Eureka Registry</span>
+              </button>
+              <button type="button" class="arch-node" onclick="showArchInfo('services', this)">
+                <span class="node-type">Core Logic</span>
+                <span class="node-name">Microservices</span>
+              </button>
+              <button type="button" class="arch-node" onclick="showArchInfo('redis', this)">
+                <span class="node-type">Sessions</span>
+                <span class="node-name">Redis session checks</span>
+              </button>
+              <button type="button" class="arch-node" onclick="showArchInfo('db', this)">
+                <span class="node-type">Database</span>
+                <span class="node-name">PostgreSQL row locks</span>
+              </button>
+              <button type="button" class="arch-node" onclick="showArchInfo('kafka', this)">
+                <span class="node-type">Event Bus</span>
+                <span class="node-name">Apache Kafka</span>
+              </button>
+              <button type="button" class="arch-node" onclick="showArchInfo('notification', this)">
+                <span class="node-type">Decoupled</span>
+                <span class="node-name">Notification Dispatch</span>
+              </button>
+              <button type="button" class="arch-node" onclick="showArchInfo('idempotency', this)">
+                <span class="node-type">Safety</span>
+                <span class="node-name">Idempotency Keys</span>
+              </button>
             </div>
             
-            <div class="arch-explanation" id="seatsync-explanation">
+            <div class="arch-explanation" id="seatsync-explanation" aria-live="polite">
               <h4 id="arch-explain-title">// SeatSync architecture</h4>
               <p id="arch-explain-text">Select a component to see how SeatSync handles reservations, checkout retries, and booking updates.</p>
             </div>
@@ -330,7 +320,7 @@
         </div>
       </div>
 
-      <div class="proj reveal">
+      <div class="proj reveal" id="limitless">
         <div class="proj-meta">
           <div class="pid">PROJECT // 03</div>
           <div class="pname">Cross-Platform Cloud File Management System <span>- Limitless</span></div>
@@ -351,7 +341,7 @@
         </div>
       </div>
 
-      <div class="proj reveal">
+      <div class="proj reveal" id="gatelabs">
         <div class="proj-meta">
           <div class="pid">PROJECT // 04</div>
           <div class="pname">Intelligent Examination &amp; Performance Analytics Platform <span>- GateLabs / GATE Flow</span></div>
@@ -372,7 +362,7 @@
         </div>
       </div>
 
-      <div class="proj reveal">
+      <div class="proj reveal" id="aethercast">
         <div class="proj-meta">
           <div class="pid">PROJECT // 05</div>
           <div class="pname">AI-Enhanced Podcast Publishing &amp; Content Management Platform <span>- AetherCast</span></div>
@@ -388,12 +378,12 @@
           </ul>
           <div class="proj-links">
             <a href="https://github.com/bharathreddy55/AetherCast-MERN" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
-            <a href="https://aether-cast-mern.vercel.app" class="proj-link demo" target="_blank" rel="noopener">⚡ Live Demo</a>
+            <a href="https://aether-cast-mern.vercel.app" class="proj-link demo" target="_blank" rel="noopener">Current music app</a>
           </div>
         </div>
       </div>
 
-      <div class="proj reveal">
+      <div class="proj reveal" id="aurahabit">
         <div class="proj-meta">
           <div class="pid">PROJECT // 06</div>
           <div class="pname">Gamified Habit Management &amp; Behavioral Analytics Platform <span>- AuraHabit</span></div>
@@ -414,7 +404,7 @@
         </div>
       </div>
 
-      <div class="proj reveal">
+      <div class="proj reveal" id="quizme">
         <div class="proj-meta">
           <div class="pid">PROJECT // 07</div>
           <div class="pname">Programming Assessment &amp; Recommendation System <span>- QuizMe</span></div>
@@ -432,7 +422,7 @@
         </div>
       </div>
 
-      <div class="proj reveal">
+      <div class="proj reveal" id="smart-queue">
         <div class="proj-meta">
           <div class="pid">PROJECT // 08</div>
           <div class="pname">Cloud-Based Computer Vision Queue Monitoring System <span>- Smart Queue Alert</span></div>
@@ -449,7 +439,7 @@
         </div>
       </div>
 
-      <div class="proj reveal">
+      <div class="proj reveal" id="watermarking">
         <div class="proj-meta">
           <div class="pid">PROJECT // 09</div>
           <div class="pname">Spatial and Frequency Domain Image Watermarking System <span>- Digital Watermarking</span></div>
@@ -466,7 +456,7 @@
         </div>
       </div>
 
-      <div class="proj reveal">
+      <div class="proj reveal" id="portfolio">
         <div class="proj-meta">
           <div class="pid">PROJECT // 10</div>
           <div class="pname">Personal Engineering Portfolio &amp; Project Showcase <span>- Portfolio</span></div>
@@ -476,7 +466,7 @@
         </div>
         <div class="proj-body">
           <ul>
-            <li>Built a responsive HTML and CSS portfolio that brings ten projects, nine repository links, five demos, and a downloadable résumé into one place.</li>
+            <li>Built a responsive HTML and CSS portfolio that brings ten projects, nine repository links, four demos, and a downloadable résumé into one place.</li>
             <li>Reserved space for the JavaScript terminal so the résumé button stays put during typing. Added keyboard skipping and support for reduced motion.</li>
           </ul>
           <a href="https://github.com/bharathreddy55/Portfolio_Bharath" class="proj-link" target="_blank" rel="noopener">→ View repository</a>
@@ -496,9 +486,9 @@
         <div class="name">OCI 2025 Certified Generative AI Professional</div>
         <div class="meta">Exam 1Z0-1127-25 · ID 101961117OCI25GAIOCP · Issued Jul 22, 2025 · Valid to Jul 22, 2027</div>
         <div class="cert-meta-row">
-          <div class="score">✓ Scored 96% (pass mark 68%)</div>
+          <div class="score">✓ Exam score: 96%</div>
           <div class="cert-links">
-            <a href="https://mylearn.oracle.com/ou/learning-path/oracle-cloud-infrastructure-2025-certified-generative-ai-professional/141094" class="cert-link" target="_blank" rel="noopener">Verify</a>
+            <a href="https://mylearn.oracle.com/ou/learning-path/oracle-cloud-infrastructure-2025-certified-generative-ai-professional/141094" class="cert-link" target="_blank" rel="noopener">Course details</a>
             <a href="Certificates/OCI_Generative_AI_Professional.pdf" class="cert-link" target="_blank">View PDF</a>
           </div>
         </div>
@@ -508,7 +498,7 @@
         <div class="name">Claude Code in Action</div>
         <div class="meta">Certificate No. zfsd6wb3oo9b · Issued May 2026</div>
         <div class="cert-meta-row">
-          <div class="score">✓ Verified Skilljar credential</div>
+          <div class="score">✓ Course certificate</div>
           <div class="cert-links">
             <a href="https://verify.skilljar.com/c/zfsd6wb3oo9b" class="cert-link" target="_blank" rel="noopener">Verify</a>
             <a href="Certificates/Claude_Code_in_Action.pdf" class="cert-link" target="_blank">View PDF</a>
@@ -520,7 +510,7 @@
         <div class="name">Google Cybersecurity Professional Certificate</div>
         <div class="meta">9 courses · SIEM, IDS, Python, Linux, SQL · Issued Jul 18, 2025</div>
         <div class="cert-meta-row">
-          <div class="score">✓ Academic credentials verified</div>
+          <div class="score">✓ Professional certificate</div>
           <div class="cert-links">
             <a href="https://coursera.org/verify/professional-cert/S9ELSG7CTYKC" class="cert-link" target="_blank" rel="noopener">Verify</a>
             <a href="Certificates/Google_Cybersecurity_Professional.pdf" class="cert-link" target="_blank">View PDF</a>
@@ -532,7 +522,7 @@
         <div class="name">Claude Code 101</div>
         <div class="meta">Certificate No. 3s4d9e9zojvn · Issued May 15, 2026</div>
         <div class="cert-meta-row">
-          <div class="score">✓ Verified Skilljar credential</div>
+          <div class="score">✓ Course certificate</div>
           <div class="cert-links">
             <a href="https://verify.skilljar.com/c/3s4d9e9zojvn" class="cert-link" target="_blank" rel="noopener">Verify</a>
             <a href="Certificates/Claude_Code_101.pdf" class="cert-link" target="_blank">View PDF</a>
@@ -544,7 +534,7 @@
         <div class="name">Claude 101</div>
         <div class="meta">Certificate No. wmfnq2pmzfaa · Issued May 14, 2026</div>
         <div class="cert-meta-row">
-          <div class="score">✓ Verified Skilljar credential</div>
+          <div class="score">✓ Course certificate</div>
           <div class="cert-links">
             <a href="https://verify.skilljar.com/c/wmfnq2pmzfaa" class="cert-link" target="_blank" rel="noopener">Verify</a>
             <a href="Certificates/Claude_101.pdf" class="cert-link" target="_blank">View PDF</a>
@@ -578,9 +568,9 @@
         <div class="name">Cybersecurity Analyst Job Simulation</div>
         <div class="meta">IAM fundamentals, strategy &amp; platform integration · Completed Aug 14, 2025</div>
         <div class="cert-meta-row">
-          <div class="score">✓ Completed virtual simulation (Code Wc6nPyzggSufBhQhZ)</div>
+          <div class="score">✓ Virtual job simulation</div>
           <div class="cert-links">
-            <a href="https://www.theforage.com/simulations/tata-group/cybersecurity-analyst-y94w" class="cert-link" target="_blank" rel="noopener">Verify</a>
+            <a href="https://www.theforage.com/simulations/tata-group/cybersecurity-analyst-y94w" class="cert-link" target="_blank" rel="noopener">Simulation details</a>
             <a href="Certificates/Tata_Cybersecurity_Analyst.pdf" class="cert-link" target="_blank">View PDF</a>
           </div>
         </div>
@@ -590,9 +580,9 @@
         <div class="name">Full Stack Web Development Internship</div>
         <div class="meta">Certificate of Internship · Issued Dec 22, 2024</div>
         <div class="cert-meta-row">
-          <div class="score">✓ Completed internship training curriculum (No. CERT_MY7HRD18)</div>
+          <div class="score">✓ Internship training · CERT_MY7HRD18</div>
           <div class="cert-links">
-            <a href="https://www.pantechsolutions.net/" class="cert-link" target="_blank" rel="noopener">Verify</a>
+            <a href="https://www.pantechsolutions.net/" class="cert-link" target="_blank" rel="noopener">Provider</a>
             <a href="Certificates/Pantech_Full_Stack_Internship.pdf" class="cert-link" target="_blank">View PDF</a>
           </div>
         </div>
@@ -604,7 +594,7 @@
 <section id="education">
   <div class="wrap">
     <div class="eyebrow">05 · Education</div>
-    <h2 class="sec-title">Path to here.</h2>
+    <h2 class="sec-title">Education and academic results</h2>
     <div class="trace-list">
       <div class="hop reveal">
         <div class="yr mono">2022 — June 2026</div>
@@ -628,12 +618,18 @@
 <footer id="contact">
   <div class="wrap">
     <div class="eyebrow">06 · Contact</div>
-    <h1 class="contact-title">Open to Software Engineer &amp; Full Stack Java roles. <span class="accent">Let's talk.</span></h1>
+    <h2 class="contact-title">Have an interesting problem?<br><span class="accent">Let’s solve it together.</span></h2>
     <div class="contact-row">
-      <div class="contact-item"><div class="k">Email</div><div class="v"><a href="mailto:bharath02032508@gmail.com">bharath02032508@gmail.com</a></div></div>
-      <div class="contact-item"><div class="k">Phone</div><div class="v"><a href="tel:+918977984507">+91-8977984507</a></div></div>
-      <div class="contact-item"><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/bharath-allampati-cse/" target="_blank" rel="noopener">linkedin.com/in/bharath-allampati-cse</a></div></div>
-      <div class="contact-item"><div class="k">GitHub</div><div class="v"><a href="https://github.com/bharathreddy55" target="_blank" rel="noopener">github.com/bharathreddy55</a></div></div>
+      <a class="btn primary" href="mailto:bharath02032508@gmail.com">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+        Email me
+      </a>
+      <a class="btn ghost" href="tel:+918977984507">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 3a15 15 0 0 0 5 5l3-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
+        Call me
+      </a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/bharath-allampati-cse/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="btn ghost" href="https://github.com/bharathreddy55" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Bharath Kumar Reddy Allampati</span>

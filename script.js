@@ -52,23 +52,38 @@ document.addEventListener('scroll', updateScroll, {passive:true});
 window.addEventListener('resize', updateScroll);
 updateScroll();
 
-const bars = document.querySelectorAll('.sm-fill');
-bars.forEach(bar => bar.style.width = bar.dataset.pct + '%');
+const menu = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('nav');
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false');
+}
+menu.addEventListener('click', () => {
+  menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+});
+document.addEventListener('click', event => {
+  if (!navigation.contains(event.target) || event.target.closest('nav a')) closeMenu();
+});
+navigation.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+navigation.addEventListener('focusout', event => {
+  if (!navigation.contains(event.relatedTarget)) closeMenu();
+});
+
 if ('IntersectionObserver' in window && !motion.matches) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const element = entry.target;
       element.classList.add('in');
-      if (element.matches('.sm-fill')) element.style.transform = 'scaleX(1)';
       observer.unobserve(element);
     }
   }, {rootMargin:'0px 0px 45px'});
   document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
-  bars.forEach(bar => {
-    bar.style.transform = 'scaleX(0)';
-    observer.observe(bar);
-  });
+
 }
 
 // ---------- INTERACTIVE PAPER AIRPLANE POINTER TRAIL ----------
@@ -380,6 +395,7 @@ if ('IntersectionObserver' in window && !motion.matches) {
 function toggleSeatSyncArch() {
   const arch = document.getElementById('seatsync-arch');
   const btn = document.getElementById('seatsync-toggle-btn');
+  btn.setAttribute('aria-expanded', String(arch.style.display !== 'flex'));
   if (arch.style.display === 'none' || arch.style.display === '') {
     arch.style.display = 'flex';
     btn.textContent = '📊 Hide System Design';
