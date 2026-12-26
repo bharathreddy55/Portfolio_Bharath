@@ -42,7 +42,7 @@
       <p class="eyebrow"><i></i> VIT Vellore · Computer Science ’26</p>
       <h1 id="name">Allampati Bharath<br>Kumar Reddy<span>.</span></h1>
       <p class="role">Software Engineer <span>|</span> Java &amp; Full-Stack Development</p>
-      <p class="statement">I build reliable software, data-driven applications and AI-assisted workflows, with a focus on clear system design, integration and problem-solving.</p>
+      <p class="statement">I build software that handles competing requests, recovers from failures and turns data into decisions. My projects range from ticket reservations to exam analytics and AI research tools.</p>
       <div class="actions">
         <a href="#projects" class="button primary">Explore Projects <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="Bharath_Allampati_Resume.pdf" target="_blank" rel="noopener" class="button"><svg aria-hidden="true"><use href="#doc"/></svg>View Resume</a>
@@ -64,11 +64,45 @@
   </section>
   <section id="projects" class="block">
     <div class="eyebrow">01 &nbsp;/&nbsp; Selected work</div>
-    <div class="heading"><h2>Featured projects</h2><a href="#more">More projects <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="heading"><h2>Featured projects</h2><a href="#investigation">SQL investigation <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <p class="tour-note">Explore all six projects here without signing in. Guest demos open in a new tab.</p>
     <div class="grid" id="featured"></div>
     <noscript><a href="https://github.com/bharathreddy55">Explore the project repositories on GitHub ↗</a></noscript>
-    <h3 id="more">More projects</h3>
-    <div class="grid" id="additional"></div>
+    <details id="more" class="courses">
+      <summary>More projects (4)</summary>
+      <div class="grid" id="additional"></div>
+    </details>
+    <article id="investigation">
+      <div class="eyebrow">SQL investigation · Simulated retry</div>
+      <h3>Why did the same answers produce two scores?</h3>
+      <p>In the <a href="#gatelabs">GateLabs</a> browser test, one correct answer earned a mark, one wrong answer cost a third and 148 questions were skipped. I recreated that attempt in SQLite and deliberately replayed the wrong answer to test how a duplicate affects reporting.</p>
+      <dl class="scores">
+        <div><dt>Expected score</dt><dd>0.67</dd></div>
+        <div><dt>After duplicate</dt><dd>0.33</dd></div>
+        <div><dt>After correction</dt><dd>0.67</dd></div>
+      </dl>
+      <p><strong>Root cause.</strong> Summing every submission charged the penalty twice. Ranking submissions by attempt and question kept the latest answer for each question and restored the original score.</p>
+      <p><strong>Release check.</strong> Compare the report with the saved result before publishing. Flag duplicate submissions for review and verify that a retry leaves both the score and the number of answered questions unchanged.</p>
+      <details>
+        <summary>View the reproducible SQLite query</summary>
+        <p>This standalone example uses thirds of a mark to avoid rounding each penalty. Skipped questions contribute zero and are omitted. The duplicate is synthetic. GateLabs uses Firebase.</p>
+        <pre tabindex="0" aria-label="SQLite query"><code>WITH submissions(attempt, question, seq, thirds) AS (
+  VALUES (1, 1, 1, 3), (1, 2, 2, -1), (1, 2, 3, -1)
+), ranked AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY attempt, question ORDER BY seq DESC
+  ) AS recency
+  FROM submissions
+)
+SELECT attempt,
+  COUNT(*) - COUNT(DISTINCT question) AS extra_rows,
+  ROUND(SUM(thirds) / 3.0, 2) AS raw_score,
+  ROUND(SUM(CASE WHEN recency = 1 THEN thirds
+                 ELSE 0 END) / 3.0, 2) AS corrected_score
+FROM ranked
+GROUP BY attempt;</code></pre>
+      </details>
+    </article>
   </section>
   <section id="skills" class="block">
     <div class="eyebrow">02 &nbsp;/&nbsp; Skills</div>
@@ -126,6 +160,6 @@
     <div class="bottom"><span>© 2026 Allampati Bharath Kumar Reddy</span><a href="Bharath_Allampati_Resume.pdf" download>Download resume ↓</a><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
-<dialog aria-labelledby="case-title"><div class="bar"><span class="eyebrow">Technical case study</span><button aria-label="Close case study" autofocus>×</button></div><div id="study"></div></dialog>
+<dialog aria-labelledby="case-title"><div class="bar"><span class="eyebrow">Technical case study</span><button aria-label="Close" autofocus>×</button></div><div id="study"></div></dialog>
 </body>
 </html>

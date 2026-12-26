@@ -3,9 +3,13 @@
 // Each featured project adds a short data flow and engineering notes to the common card.
 const projects = [
   {
-    id: 'seatsync', name: 'SeatSync', repo: 'SeatSync', demo: 'seat-sync-ecru', status: 'Demo',
+    id: 'seatsync', name: 'SeatSync', repo: 'SeatSync', demo: 'https://seat-sync-ecru.vercel.app/demo', status: 'Demo',
+    tour: {video:'checkout.mp4', image:'seats.png', alt:'Two seats selected in the SeatSync guest map',
+      text:'Choose Harbor Lights Concert, set the quantity to two and select A1 and A2. Simulated checkout confirms both seats under one reservation. No payment details required.'},
     icon: 'M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3',
-    title: 'Distributed Ticket Reservation & Transaction Management System',
+    title: 'Distributed Ticket Reservations',
+    result:'Two overlapping bookings competed for one seat. Only one group secured a hold, and the other group’s unshared seat stayed available.',
+    proof:'actions/runs/51037414150',
     problem: 'Two buyers select the same seat. Only one should get the hold, and a checkout retry should never create a second payment.',
     stack: ['Java','Spring Boot','PostgreSQL','Redis','Kafka'],
     flow: ['React client','REST gateway','Inventory hold','Checkout','Kafka'],
@@ -20,21 +24,26 @@ const projects = [
   },
   {
     id:'researchagent', name:'ResearchAgent', repo:'Research-Agent', status:'Ongoing',
+    tour:{text:'Compare a claim with its saved source, then check the reviewer’s decision. These synthetic examples come from the project’s evaluation set. No live model runs here.'},
     icon:'M10 3h4v4h-4zM3 17h4v4H3zM17 17h4v4h-4zM12 7v5m-7 5v-5h14v5M9 12l3-3 3 3-3 3z',
-    title:'Asynchronous Agentic Research & Evidence Evaluation Platform',
+    title:'AI Research & Citation Checks',
+    result:'In seven synthetic cases, six quotes matched the source, five selections passed citation checks and two matched the reviewer’s choices.',
     problem:'Readers need to trace a generated brief back to its sources. Each run records progress, saves evidence and checks citations before export.',
     stack:['Java','LangChain4j','PostgreSQL','RabbitMQ','Redis','SSE'],
     flow:['Plan','Search','Read','Compare claims','Select evidence','Review','Cite & export'],
     decisions:'I store the run and its pending job together in PostgreSQL. A dispatcher sends the job to RabbitMQ. The worker saves numbered events, and Redis signals the API to stream updates to the browser through server-sent events.',
     edge:'If the queue is unavailable, the dispatcher retries. After a disconnect, the browser resumes from the last event it received. Users can see a failed run in the progress stream, while operators can investigate logged failures and overdue jobs.',
-    validation:'Seven synthetic cases check quotation provenance, evidence selection, citation structure and uncertainty wording. A quotation can match its source even when the interpretation is wrong. These tests do not measure factual accuracy.',
+    validation:'The test deliberately includes incorrect outputs. A valid citation can still reference the wrong evidence, and a matching quote can be misinterpreted. These checks validate the evaluation tool, not the factual accuracy of a live model.',
     limits:'The next step is to review live reports against saved sources and human evidence labels, then test recovery with real broker interruptions.',
     evidence:'evaluation/v1'
   },
   {
-    id:'gatelabs', name:'GateLabs', repo:'GateLabs', demo:'gatelabs-taupe', status:'Web app',
+    id:'gatelabs', name:'GateLabs', repo:'GateLabs', demo:'https://gatelabs-taupe.vercel.app/#/demo', status:'Web app',
+    tour:{video:'results.webm',captions:'results.vtt',image:'exam.png',alt:'GateLabs guest dashboard with sample attempts',
+      text:'Open a sample result, inspect the marks breakdown, then choose an incorrect answer to see the worked solution. Guest progress stays in your browser.'},
     icon:'M3 3v18h18M8 16v-4m5 4V5m5 11V9',
-    title:'Intelligent Examination & Performance Analytics Platform',
+    title:'Exam Scoring & Analytics',
+    result:'14 automated tests passed across scoring, attempt history and analytics, including skipped answers and negative marks.',
     problem:'A total score hides where a student lost marks. GateLabs separates penalties, missed questions and topic performance to guide revision.',
     stack:['JavaScript','Firebase','Chart.js','Playwright'],
     flow:['Answers','Exam rules','Attempt history','Topic analysis','Review'],
@@ -46,49 +55,63 @@ const projects = [
   },
   {
     id:'queue', name:'Smart Queue Alert', repo:'Smart-Queue-Alert-System', status:'Prototype',
+    tour:{text:'Explore the notebook’s crowd thresholds using two saved observations. Adjust the count to see how a missed detection can change an alert. This runs locally without uploading images or calling AWS.'},
     icon:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M5 12h14M9 8h6M9 16h6',
-    title:'Cloud-Based Computer Vision Queue Monitoring System',
+    title:'Computer Vision Queue Monitoring',
+    result:'The notebook flagged two undercounts. It detected 9 of 18 people in one image and 4 of 11 in another.',
     problem:'A canteen operator can estimate crowd levels from a single photo and check the count against the people marked in the image.',
     stack:['Python','AWS S3','Rekognition','Google Colab'],
     flow:['Upload photo','S3','Rekognition','Count people','Crowd level'],
     decisions:'I built a Colab workflow that sends an uploaded image to S3, requests person detections from Rekognition and draws a box around each detection. The count maps to Low, Moderate or Crowded.',
     edge:'Someone standing near the queue can be counted, while an obscured person may be missed. Keeping the annotated image beside the alert lets a reviewer spot both problems.',
-    validation:'The notebook supports a visual check against the original photo. The repository also describes an optional evaluation on recent uploads. I have no verified accuracy figure to report.',
-    limits:'This prototype processes individual images. I would next label a set of images across camera angles and lighting conditions, then compare counts against manual reviews.'
+    validation:'Both manual counts put the queue in the crowded category. The predictions were moderate and low. One input was an annotated output, so these two observations cannot establish accuracy on new photos.',
+    limits:'I would separate raw uploads from generated images, then repeat the comparison on manually labeled photos across different camera angles and lighting conditions.'
   },
   {
-    id:'aethercast',name:'AetherCast',repo:'AetherCast-MERN',demo:'aether-cast-mern',demoLabel:'Music app',status:'Earlier version',
-    title:'AI-Enhanced Podcast Publishing & Content Management Platform',
+    id:'aethercast',name:'AetherCast',repo:'AetherCast-MERN',demo:'https://aether-cast-mern.vercel.app/demo.html',status:'Podcast demo',
+    tour:{video:'transcript.webm',image:'catalog.png',alt:'Four fictional shows in the AetherCast guest catalog',
+      text:'Choose Field Notes, play “A sky full of time” and open the transcript. This guest library contains four fictional shows with synthetic narration. Saved shows reset on reload.'},
+    title:'AI-Assisted Podcast Publishing',
+    icon:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8',
+    result:'The current music app passed a real FFmpeg conversion test, frontend tests and a production build.',
+    proof:'actions/runs/49854521633',
     problem:'Creators could record audio in the browser and draft episode summaries and tags with Gemini. The current app focuses on music.',
     stack:['React','MongoDB','Gemini API']
   },
   {
     id:'watermark',name:'Digital Watermarking',repo:'Digital-Watermarking-Images',status:'Prototype',
-    title:'Spatial and Frequency Domain Image Watermarking System',
+    title:'Image Watermarking',
     problem:'Embed and extract a hidden mark to compare how pixel values and frequency coefficients store ownership information.',
     stack:['Python','OpenCV','NumPy']
   },
   {
-    id:'limitless',name:'Limitless',repo:'Limitless',demo:'limitless-tan',status:'Web app',
-    title:'Cross-Platform Cloud File Management System',
+    id:'limitless',name:'Limitless',repo:'Limitless',demo:'https://limitless-tan.vercel.app/',status:'Web app',
+    tour:{text:'Select “Local library” on the sign-in screen to explore seven sample photos without entering a phone number. Switch to Albums to browse by collection.',
+      screens:[['Gallery','gallery.jpg','Seven sample photos in the on-device gallery'],['Albums','albums.jpg','Four collections in the local album view']]},
+    title:'Cross-Platform File Management',
+    icon:'M2 6V4h8l2 3h10v13H2zM2 10h20',
+    result:'Web, Android and iOS build checks all passed on the same revision.',
+    proof:'actions?query=branch%3Amain',
     problem:'Find and organize files across Telegram Saved Messages and linked groups from a shared web and mobile interface.',
     stack:['React','TypeScript','Capacitor','Telegram API']
   },
   {
-    id:'aurahabit',name:'AuraHabit',demo:'aura-habit-roan',status:'Web app',
-    title:'Gamified Habit Management & Behavioral Analytics Platform',
+    id:'aurahabit',name:'AuraHabit',demo:'https://aura-habit-roan.vercel.app/',status:'Web app',
+    tour:{text:'Choose “Continue in Offline Guest Mode” on the sign-in panel. Add a habit, then mark it complete to update the day’s progress. No cloud account is required.',
+      screens:[['New routine','habit-start.jpg','Guest dashboard with a sample reading habit'],['Progress','habit-done.jpg','Guest progress after checking off the reading habit']]},
+    title:'Habit Tracking & Trends',
     problem:'Turn daily check-ins into rewards and use weekly charts to see which habits are slipping.',
     stack:['JavaScript','Firestore','Firebase Auth']
   },
   {
     id:'quizme',name:'QuizMe',repo:'Quiz---Me',status:'Source available',
-    title:'Programming Assessment & Recommendation System',
+    title:'Programming Quizzes & Recommendations',
     problem:'Help learners choose what to practice next using quiz scores and topic history stored in MySQL.',
     stack:['Spring MVC','MySQL','JavaScript']
   },
   {
     id:'portfolio',name:'Portfolio',repo:'Portfolio_Bharath',status:'This site',
-    title:'Personal Engineering Portfolio & Project Showcase',
+    title:'Engineering Portfolio',
     problem:'Connect each engineering decision to its code, test evidence and limitations in a keyboard-accessible case study.',
     stack:['HTML','CSS','JavaScript','Vercel']
   }
@@ -97,12 +120,14 @@ const projects = [
 const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 const link = (url, label, context) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${label} · ${context}">${label} ${icon('external')}</a>`;
 function references(project, inStudy = false) {
-  const {name,repo,demo,demoLabel,flow,evidence} = project;
+  const {name,repo,demo,tour,flow,evidence} = project;
   const source = 'https://github.com/bharathreddy55/' + repo;
   return `<div class="links">
-    ${flow && !inStudy ? `<button class="study-link" data-study="${project.id}" aria-haspopup="dialog" aria-label="Read case study · ${name}">Read case study ${icon('arrow')}</button>` : ''}
+    ${tour && !inStudy ? `<button class="tour-link" data-tour="${project.id}" aria-haspopup="dialog" aria-label="Preview ${name}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg>Preview</button>` : ''}
+    ${flow && !inStudy ? `<button class="study-link" data-study="${project.id}" aria-haspopup="dialog" aria-label="Read case study · ${name}">Case study</button>` : ''}
+    ${demo && !tour.screens ? link(demo,'Guest demo',name) : ''}
     ${repo ? link(source,'GitHub',name) : ''}
-    ${demo ? link('https://' + demo + '.vercel.app',demoLabel || 'Demo',name) : ''}
+    ${project.proof && (inStudy || !flow) ? link(source + '/' + project.proof,'Build checks',name) : ''}
     ${inStudy && evidence ? link(source + '/tree/main/' + evidence,'Tests',name) : ''}
   </div>`;
 }
@@ -110,16 +135,129 @@ function card(p) {
   return `<article id="${p.id}" class="card">
     <div class="card-top"><b>${p.icon ? `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${p.icon}"/></svg>` : ''}${p.name}</b>${p.status}</div>
     <h3>${p.title}</h3><p>${p.problem}</p>
+    ${p.result ? `<p class="result"><strong>${p.id === 'limitless' ? 'Build' : 'Test'} result</strong> ${p.result}</p>` : ''}
     <div class="tags">${p.stack.map(tag => `<span>${tag}</span>`).join('')}</div>
     ${references(p)}
   </article>`;
 }
 const find = selector => document.querySelector(selector);
-find('#featured').innerHTML = projects.filter(p => p.flow).map(card).join('');
-find('#additional').innerHTML = projects.filter(p => !p.flow).map(card).join('');
+const featured = ['seatsync','researchagent','gatelabs','limitless','queue','aethercast'];
+find('#featured').innerHTML = featured.map(id => card(projects.find(p => p.id === id))).join('');
+const additional = projects.filter(p => !featured.includes(p.id));
+find('#additional').innerHTML = additional.map(card).join('');
+function revealProject() {
+  const id = location.hash.slice(1);
+  if (additional.some(p => p.id === id)) {
+    find('#more').open = true;
+    document.getElementById(id).scrollIntoView();
+  }
+}
+window.addEventListener('hashchange',revealProject);
+revealProject();
 
 const dialog = find('dialog');
+function openTour(p) {
+  const {video, image, alt, captions, screens, text} = p.tour;
+  const study = find('#study');
+  dialog.classList.add('tour-open');
+  find('.bar span').textContent = 'Project preview · No sign-in';
+  study.innerHTML = `<h2 id="case-title">${p.name}</h2><p>${text}</p>
+    <div class="demo-content"></div>
+    <div class="demo-actions">
+      ${p.demo ? link(p.demo, screens ? 'Open app' : 'Try guest demo',p.name) : link('https://github.com/bharathreddy55/'+p.repo,'View source',p.name)}
+      ${image ? link('Tours/'+image,'Screenshot',p.name) : ''}
+    </div>`;
+  const content = study.querySelector('.demo-content');
+  if (video) {
+    content.innerHTML = `<video controls playsinline preload="metadata" poster="Tours/${image}" aria-label="${p.name} walkthrough. ${alt}">
+      <source src="Tours/${video}">
+      ${captions ? `<track kind="captions" src="Tours/${captions}" label="English" srclang="en" default>` : ''}
+    </video>`;
+    const player = content.querySelector('video');
+    const fallback = () => {
+      content.innerHTML = `<img src="Tours/${image}" alt="${alt}"><p>Video unavailable in this browser. Open the guest demo to explore the project.</p>`;
+    };
+    player.addEventListener('error',fallback);
+    player.querySelector('source').addEventListener('error',fallback);
+    // Only play after the visitor explicitly requests this walkthrough.
+    player.muted = true;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) player.play().catch(()=>{});
+  } else if (screens) {
+    content.innerHTML = `<div class="switcher">${screens.map(([label])=>`<button>${label}</button>`).join('')}</div>
+      <a target="_blank" rel="noopener"><img alt=""></a>`;
+    const buttons = content.querySelectorAll('button');
+    const display = i => {
+      const [,file,description] = screens[i];
+      buttons.forEach((button,n)=>button.setAttribute('aria-pressed',String(i===n)));
+      content.querySelector('a').href = content.querySelector('img').src = 'Tours/'+file;
+      content.querySelector('img').alt = description + ' · Open full size';
+    };
+    buttons.forEach((button,i)=>button.onclick=()=>display(i));
+    display(0);
+  } else if (p.id === 'queue') {
+    queueExample(content);
+  } else if (p.id === 'researchagent') {
+    evidenceExample(content);
+  }
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+function queueExample(content) {
+  const levels = count => count < 5 ? 'Low' : count <= 10 ? 'Moderate' : 'Crowded';
+  const samples = [[9,18],[4,11]];
+  content.innerHTML = `<div class="switcher"><button>Image 1</button><button>Image 2</button></div>
+    <div class="sample"><label for="people">Estimated people</label>
+    <input type="range" id="people" min="0" max="20">
+    <output for="people"></output>
+    <p></p><small>Low 0–4 · Moderate 5–10 · Crowded 11+</small></div>`;
+  const slider = content.querySelector('input'), buttons = content.querySelectorAll('button');
+  const select = i => {
+    const [detected,actual] = samples[i];
+    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+    slider.value = detected;
+    slider.oninput = () => {
+      const count = Number(slider.value);
+      content.querySelector('output').textContent = `${count} · ${levels(count)}`;
+      content.querySelector('p').textContent = `Saved estimate ${detected} · Manual count ${actual} (${levels(actual)})`;
+    };
+    slider.oninput();
+  };
+  buttons.forEach((button,i)=>button.onclick=()=>select(i));
+  select(0);
+}
+
+// Three hand-authored examples from Research-Agent/evaluation/v1/cases.json.
+function evidenceExample(content) {
+  const samples = [
+    ['The audit found 3 missing records.','The audit found 3 missing records.','Supported','The claim repeats the recorded count.'],
+    ['The supplier announced a planned factory.','The factory is operating.','Unsupported','The announcement establishes a plan, not that operations started.'],
+    ['Two prototype cells completed 100 cycles.','The technology is commercially ready.','Unclear','A commercial launch also depends on reliability, production and market evidence.']
+  ];
+  content.innerHTML = `<div class="switcher">${samples.map((_,i)=>`<button>Case ${i+1}</button>`).join('')}</div>
+    <div class="sample" aria-live="polite"></div><button class="answer">Show reviewer decision</button>`;
+  const buttons = content.querySelectorAll('.switcher button'), reveal = content.querySelector('.answer');
+  const display = i => {
+    buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+    const [source,claim,label,reason] = samples[i];
+    const sample = content.querySelector('.sample');
+    sample.innerHTML = `<small>Saved source</small><p>${source}</p><small>Candidate claim</small><p>${claim}</p>
+      <p hidden><strong>${label}.</strong> ${reason}</p>`;
+    const answer = sample.lastElementChild;
+    reveal.textContent = 'Show reviewer decision';
+    reveal.setAttribute('aria-expanded','false');
+    reveal.onclick = () => {
+      answer.hidden = !answer.hidden;
+      reveal.setAttribute('aria-expanded',String(!answer.hidden));
+      reveal.textContent = answer.hidden ? 'Show reviewer decision' : 'Hide reviewer decision';
+    };
+  };
+  buttons.forEach((button,i)=>button.onclick=()=>display(i));
+  display(0);
+}
+
 function openCase(p) {
+  find('.bar span').textContent = 'Technical case study';
   const notes = [['Implementation',p.decisions],['Edge cases',p.edge],['Testing and validation',p.validation]];
   find('#study').innerHTML = `
     <h2 id="case-title">${p.name}</h2><p>${p.problem}</p>
@@ -127,30 +265,46 @@ function openCase(p) {
       <div class="flow">${p.flow.map(step => `<span>${step}</span>`).join(' → ')}</div>
     </figure>
     ${notes.map(([label,body]) => `<h3>${label}</h3><p>${body}</p>`).join('')}
+    <p class="result">${p.result}</p>
     ${p.image ? `<figure><a href="${p.image}" target="_blank" rel="noopener"><img src="${p.image}" alt="GateLabs results showing 50% accuracy on two attempted questions, 0.67 marks and the topic breakdown"></a><figcaption>GateLabs browser test · Sample answers · Open image to enlarge ↗</figcaption></figure>` : ''}
     ${(p.details || []).map(([label,body]) => `<details><summary>${label}</summary><p>${body}</p></details>`).join('')}
     <h3>Limitations and next steps</h3><p>${p.limits}</p>${references(p,true)}`;
   dialog.showModal();
   dialog.scrollTop = 0;
 }
-find('#featured').addEventListener('click', event => {
+find('#projects').addEventListener('click', event => {
   const button = event.target.closest('[data-study]');
   if (button) openCase(projects.find(p => p.id === button.dataset.study));
+  const preview = event.target.closest('[data-tour]');
+  if (preview) openTour(projects.find(p => p.id === preview.dataset.tour));
+});
+dialog.addEventListener('close', () => {
+  if (dialog.open) return;
+  find('#study video')?.pause();
+  find('#study').replaceChildren();
+  dialog.classList.remove('tour-open');
 });
 find('.bar button').onclick = () => dialog.close();
 dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
+const requestedTour = new URLSearchParams(location.search).get('tour');
+const initialProject = projects.find(p => p.id === requestedTour && p.tour);
+if (initialProject) {
+  if (additional.includes(initialProject)) find('#more').open = true;
+  find(`[data-tour="${initialProject.id}"]`).focus({preventScroll:true});
+  openTour(initialProject);
+}
 
 // A line engraving echoes the wireframe in the introduction.
 find('.engraving').innerHTML = Array.from({length:48}, (_,i) =>
   `<ellipse rx="87" ry="43" transform="rotate(${i*3.75})"/>`).join('');
 
 const credentials = [
-  ['Aug 2025','Job simulation','Cybersecurity Analyst Job Simulation','TATA / Forage','Tata_Cybersecurity_Analyst','https://www.theforage.com/simulations/tata-group/cybersecurity-analyst-y94w','Program'],
   ['Jul 2025','Professional certification','OCI 2025 Certified Generative AI Professional','Oracle University','OCI_Generative_AI_Professional','https://mylearn.oracle.com/ou/learning-path/oracle-cloud-infrastructure-2025-certified-generative-ai-professional/141094','Course'],
   ['Jul 2025','Professional certificate','Google Cybersecurity Professional Certificate','Google / Coursera','Google_Cybersecurity_Professional','https://coursera.org/verify/professional-cert/S9ELSG7CTYKC'],
-  ['Dec 2024','Internship','Full Stack Web Development Internship','Pantech Prolabs','Pantech_Full_Stack_Internship']
+  ['Dec 2024','Internship','Full Stack Web Development Internship','Pantech Prolabs','Pantech_Full_Stack_Internship'],
+  ['Aug 2025','Job simulation','Cybersecurity Analyst Job Simulation','TATA / Forage','Tata_Cybersecurity_Analyst','https://www.theforage.com/simulations/tata-group/cybersecurity-analyst-y94w','Program']
 ];
 const courses = [
     ['Claude Code in Action','Anthropic','Claude_Code_in_Action','https://verify.skilljar.com/c/zfsd6wb3oo9b'],
